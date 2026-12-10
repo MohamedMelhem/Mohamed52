@@ -73054,6 +73054,50 @@
         );
       }
       const GCREW = { F: null, key: "" };
+      function addPanArabFlag(group) {
+        const pole = new THREE["Mesh"](
+            new THREE["CylinderGeometry"](0.007, 0.009, 1.25, 6),
+            new THREE["MeshStandardMaterial"]({
+              color: 0x6d4a2d,
+              roughness: 0.8,
+            }),
+          ),
+          flag = new THREE["Group"](),
+          colors = [
+            [0x111111, -0.045],
+            [0xf5f2e8, -0.135],
+            [0x007a3d, -0.225],
+          ];
+        pole.position.set(0, 0.75, 0.22);
+        group.add(pole);
+        flag.position.set(0, 1.36, 0.22);
+        for (const [color, y] of colors) {
+          const stripe = new THREE["Mesh"](
+            new THREE["BoxGeometry"](0.44, 0.09, 0.01),
+            new THREE["MeshBasicMaterial"]({
+              color,
+              side: THREE["DoubleSide"],
+            }),
+          );
+          stripe.position.set(0.22, y, 0);
+          flag.add(stripe);
+        }
+        const triangle = new THREE["Shape"]();
+        (triangle.moveTo(0, 0),
+          triangle.lineTo(0.16, -0.135),
+          triangle.lineTo(0, -0.27),
+          triangle.closePath());
+        const redTriangle = new THREE["Mesh"](
+          new THREE["ShapeGeometry"](triangle),
+          new THREE["MeshBasicMaterial"]({
+            color: 0xce1126,
+            side: THREE["DoubleSide"],
+          }),
+        );
+        redTriangle.position.z = 0.008;
+        flag.add(redTriangle);
+        group.add(flag);
+      }
       function garageCrew() {
         const Fvc = r5YH;
         if ($("garage")["style"]["display"] !== "flex") {
@@ -73072,7 +73116,9 @@
               (B) => B["c"]["x"] > 0x0 && B["c"]["z"] > 0x0,
             ) || { c: { x: 0.8, z: 1.3 }, r: 0.33 },
             q = ckLeanSpot(selectedCar, p),
-            L = ckFigure(ckKitNow(F), carG, 0.14, "stand", q["y"]);
+            kit = ckKitNow(F),
+            L = ckFigure(kit, carG, 0.14, "stand", q["y"]);
+          if (kit.arab) addPanArabFlag(L["G"]);
           ((GCREW["F"] = L),
             (GCREW[Fvc(0x72b)] = v),
             ckLeanPose(L, q),
