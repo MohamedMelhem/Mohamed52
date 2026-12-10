@@ -21061,7 +21061,7 @@
             year: 2011,
             manufacturer: "Lamborghini",
             era: "supercar",
-            performance: { acceleration: 1.45, topSpeed: 1.42, handling: 1.08 },
+            performance: { acceleration: 1.25, topSpeed: 1.3, handling: 0.9 },
             engine: {
               type: "v12",
               layout: "v12",
@@ -21079,9 +21079,9 @@
             year: 2026,
             manufacturer: "RALLY52",
             era: "formula1",
-            performance: { acceleration: 1.55, topSpeed: 1.62, handling: 1.5 },
+            performance: { acceleration: 1.8, topSpeed: 1.9, handling: 1.5 },
             engine: {
-              type: "turbocharged V6 hybrid",
+              type: "V6 hybrid",
               layout: "v6",
               cylinders: 6,
               displacement: 1.6,
@@ -21110,7 +21110,45 @@
           },
         },
         carKeys = Object[r5YH(0x571)](carSpecifications),
-        CARS = carKeys["map"]((F) => ({ id: F, ...carSpecifications[F] })),
+        CAR_PRESENTATION = {
+          alpaca: { name: "Renault Alpine A110", manufacturer: "Renault", color: 0x1767b3 },
+          fiddle: { name: "Lancia Fulvia HF", manufacturer: "Lancia", color: 0x9f2830 },
+          lunchia: { name: "Lancia 037 Rally", manufacturer: "Lancia", color: 0xf0f0eb },
+          quarto: { name: "Audi Sport quattro", manufacturer: "Audi", color: 0xd2d4d1 },
+          goof: { name: "Volkswagen Golf GTI Mk2", manufacturer: "Volkswagen", color: 0xc9222c },
+          emthree: { name: "BMW M3 (E30)", manufacturer: "BMW", color: 0x2861b0 },
+          sahara: { name: "Ford Escort MkII", manufacturer: "Ford", color: 0xe7daca },
+          selica: { name: "Toyota Celica GT-Four", manufacturer: "Toyota", color: 0xd62830 },
+          cossie: { name: "Ford Sierra RS Cosworth", manufacturer: "Ford", color: 0xeff0ed },
+          primeza: { name: "Subaru Impreza 22B STI", manufacturer: "Subaru", color: 0x16458b },
+          lancet: { name: "Mitsubishi Lancer Evolution", manufacturer: "Mitsubishi", color: 0xc5222b },
+          peajot: { name: "Peugeot 206 WRC", manufacturer: "Peugeot", color: 0xf1e8cf },
+          hatch: { name: "Subaru Impreza WRX STI", manufacturer: "Subaru", color: 0x1d4c93 },
+          a2: { name: "Audi A2", manufacturer: "Audi", color: 0xc3c7c5 },
+          a5: { name: "Audi A5", manufacturer: "Audi", color: 0x526f88 },
+          passatb5: { name: "Volkswagen Passat B5", manufacturer: "Volkswagen", color: 0x36557b },
+          fester: { name: "Ford Fiesta ST", manufacturer: "Ford", color: 0x1e58a5 },
+          lion: { name: "SEAT Leon Cupra", manufacturer: "SEAT", color: 0xb8212b },
+          i02: { name: "Hyundai i20 WRC", manufacturer: "Hyundai", color: 0x1763aa },
+          escudough: { name: "Suzuki Escudo Pikes Peak", manufacturer: "Suzuki", color: 0xd8212b },
+          escort: { name: "Ford Escort RS1800", manufacturer: "Ford", color: 0xeee9db },
+          quartoa2: { name: "Audi quattro A2", manufacturer: "Audi", color: 0xf3eee1 },
+          porch: { name: "Porsche 911 Safari", manufacturer: "Porsche", color: 0xd5ccaa },
+          mini: { name: "Mini Cooper S", manufacturer: "Mini", color: 0xd72a31 },
+          evo6: { name: "Mitsubishi Lancer Evolution VI", manufacturer: "Mitsubishi", color: 0x315e9d },
+          oddis1: { name: "Audi S1 quattro RX", manufacturer: "Audi", color: 0xe8e5db },
+          fester17: { name: "Ford Fiesta WRC+", manufacturer: "Ford", color: 0x1c4f98 },
+          teetee: { name: "Audi TT RS Hillclimb", manufacturer: "Audi", color: 0x9b1e27 },
+          ferrari458: { name: "Ferrari 458 Italia", manufacturer: "Ferrari", color: 0xd81e27 },
+          lamborghiniaventador: { name: "Lamborghini Aventador", manufacturer: "Lamborghini", color: 0xf3bf24 },
+          formula1: { name: "RALLY52 Formula 1", manufacturer: "RALLY52", color: 0xc7192d },
+          mule: { name: "RALLY52 Prototype", manufacturer: "RALLY52", color: 0xd82020 },
+        },
+        CARS = carKeys["map"]((F) => ({
+          id: F,
+          ...carSpecifications[F],
+          ...CAR_PRESENTATION[F],
+        })),
         UNRELEASED_CARS = [],
         HIDDEN_CARS = [],
         RETIRED_CAR_NAMES = {
@@ -21177,6 +21215,15 @@
       const carFilesOK = new Set(),
         carPackDone = () =>
           EXTRA_CAR_FILES["every"]((F) => carFilesOK[r5YH(0x882)](F));
+      const carTextureFallback = (() => {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 2;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Could not create car texture fallback");
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL("image/png");
+      })();
       function makeExternalCarWrapper(source, fileName) {
         const ferrari = fileName === "Ferrari_458.glb";
         const wrapperName = ferrari ? "Ferrari_458" : "Lamborghini_Aventador";
@@ -21268,21 +21315,21 @@
         }
 
         wrapper.add(body, wheels);
-        wrapper.updateMatrixWorld(true);
-        const box = new THREE.Box3().setFromObject(wrapper);
-        const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
-        body.position.sub(new THREE.Vector3(center.x, 0, center.z));
-        wheels.position.sub(new THREE.Vector3(center.x, 0, center.z));
         const heading =
           fileName === "Ferrari_458.glb" ? Math.PI : Math.PI / 2;
         body.rotation.set(0, heading, 0);
         wheels.rotation.set(0, heading, 0);
+        wrapper.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(wrapper);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
         const length = Math.max(size.x, size.z);
         if (length > 0) {
           const scale = 4.2 / length;
           body.scale.setScalar(scale);
           wheels.scale.setScalar(scale);
+          body.position.set(-center.x * scale, 0, -center.z * scale);
+          wheels.position.copy(body.position);
         }
         wrapper.updateMatrixWorld(true);
         return wrapper;
@@ -21294,8 +21341,11 @@
         const F = new THREE[mt(0x773)]();
         F["setURLModifier"](
           (B) => {
-            if (/\.png(?:\?|$)/i["test"](B))
-              return "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+            if (/\.png(?:\?|$)/i["test"](B)) {
+              return /Vinyls/i.test(B)
+                ? "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+                : carTextureFallback;
+            }
             return (
               carBins[(B["match"](/([\w-]+\.bin)(\?|$)/) || [])[0x1]] ||
               (/carpack\//["test"](B) && !/^(data|blob):/[mt(0x76e)](B)
@@ -21502,12 +21552,15 @@
       function buildCar() {
         const ma = r5YH;
         paintMesh = null;
+        lamps = null;
         const F = CARS["find"]((v) => v["id"] == selectedCar);
         (F && F["id"] === "formula1"
           ? buildFormula1Car()
-          : F && F[ma(0x1f2)] && gltfScene
-            ? buildGltfCar(F["node"])
-            : buildMuleCar(),
+          : F && F["id"] === "a2"
+            ? buildAudiA2Car(F["color"])
+            : F && F[ma(0x1f2)] && gltfScene
+              ? buildGltfCar(F["node"])
+              : buildMuleCar(),
           installWheels(),
           !paintMesh && body && body[ma(0xd59)] && (paintMesh = body),
           (carDims = measureCar()),
@@ -21516,7 +21569,218 @@
           lamps || addCarLamps(carDims),
           preparePaint(),
           prepareStickerPaint(),
-          buildBrakeLamps());
+          buildBrakeLamps(),
+          F && addManufacturerBadge(F["manufacturer"], carDims, F["color"]));
+      }
+      function buildAudiA2Car(color) {
+        carG = new THREE["Group"]();
+        carG["rotation"]["order"] = "YXZ";
+        const shell = new THREE["Group"](),
+          paint = new THREE["MeshStandardMaterial"]({
+            color: color || 0xc3c7c5,
+            metalness: 0.14,
+            roughness: 0.38,
+            emissive: 0x24292c,
+            emissiveIntensity: 0.22,
+          }),
+          glass = new THREE["MeshStandardMaterial"]({
+            color: 0x182b39,
+            metalness: 0.28,
+            roughness: 0.18,
+            side: THREE["DoubleSide"],
+          }),
+          trim = new THREE["MeshStandardMaterial"]({
+            color: 0x171a1d,
+            roughness: 0.74,
+          }),
+          chrome = new THREE["MeshStandardMaterial"]({
+            color: 0xc8cdd0,
+            metalness: 0.35,
+            roughness: 0.3,
+            emissive: 0x303438,
+            emissiveIntensity: 0.18,
+          }),
+          headlight = new THREE["MeshStandardMaterial"]({
+            color: 0xe9e5d5,
+            emissive: 0x332c18,
+          }),
+          taillight = new THREE["MeshStandardMaterial"]({
+            color: 0xb51f29,
+            emissive: 0x380609,
+          }),
+          sideProfile = new THREE["Shape"]();
+        sideProfile.moveTo(-2.04, 0.44);
+        sideProfile.lineTo(-1.72, 0.44);
+        for (const [x, y] of [
+          [-1.62, 0.65],
+          [-1.45, 0.79],
+          [-1.24, 0.84],
+          [-1.03, 0.79],
+          [-0.86, 0.65],
+          [-0.76, 0.44],
+          [-0.12, 0.44],
+          [0.86, 0.44],
+          [0.96, 0.65],
+          [1.13, 0.79],
+          [1.34, 0.84],
+          [1.55, 0.79],
+          [1.72, 0.65],
+          [1.82, 0.44],
+          [2.03, 0.44],
+          [2.08, 0.81],
+          [1.51, 0.97],
+          [1.2, 1.08],
+          [0.93, 1.62],
+          [0.64, 1.82],
+          [-0.32, 1.82],
+          [-0.62, 1.62],
+          [-1.01, 1.06],
+          [-1.78, 0.91],
+          [-2.04, 0.74],
+        ]) {
+          sideProfile.lineTo(x, y);
+        }
+        sideProfile.closePath();
+        const shellGeo = new THREE["ExtrudeGeometry"](sideProfile, {
+          depth: 1.56,
+          bevelEnabled: true,
+          bevelSegments: 2,
+          steps: 1,
+          bevelSize: 0.035,
+          bevelThickness: 0.035,
+        });
+        shellGeo.rotateY(Math.PI / 2);
+        shellGeo.translate(-0.78, 0, 0);
+        const shellMesh = new THREE["Mesh"](shellGeo, paint);
+        shellMesh.castShadow = true;
+        shellMesh.receiveShadow = true;
+        shell.add(shellMesh);
+        body = shell;
+        carG.add(shell);
+        const addBox = (parent, material, width, height, depth, x, y, z) => {
+          const mesh = new THREE["Mesh"](
+            new THREE["BoxGeometry"](width, height, depth),
+            material,
+          );
+          mesh.position.set(x, y, z);
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          parent.add(mesh);
+          return mesh;
+        };
+        const addSideGlass = (points, side) => {
+          const shape = new THREE["Shape"]();
+          shape.moveTo(points[0][0], points[0][1]);
+          for (const point of points.slice(1)) shape.lineTo(point[0], point[1]);
+          shape.closePath();
+          const geometry = new THREE["ShapeGeometry"](shape);
+          geometry.rotateY(Math.PI / 2);
+          const mesh = new THREE["Mesh"](geometry, glass);
+          mesh.position.x = side * 0.796;
+          shell.add(mesh);
+        };
+        for (const side of [-1, 1]) {
+          addSideGlass(
+            [
+              [-0.94, 1.12],
+              [-0.57, 1.58],
+              [-0.08, 1.58],
+              [-0.08, 1.12],
+            ],
+            side,
+          );
+          addSideGlass(
+            [
+              [0.04, 1.12],
+              [0.04, 1.58],
+              [0.56, 1.58],
+              [0.83, 1.12],
+            ],
+            side,
+          );
+          addBox(shell, trim, 0.035, 0.55, 0.025, side * 0.8, 1.35, -0.02);
+          addBox(shell, chrome, 0.035, 0.035, 0.025, side * 0.81, 1.03, -0.42);
+          addBox(shell, paint, 0.12, 0.055, 0.12, side * 0.84, 1.2, 1.13);
+          addBox(shell, trim, 0.1, 0.07, 0.48, side * 0.81, 0.4, 1.25);
+        }
+        const addGlass = (points) => {
+          const geometry = new THREE["BufferGeometry"]();
+          geometry.setAttribute(
+            "position",
+            new THREE["Float32BufferAttribute"](points.flat(), 3),
+          );
+          geometry.setIndex([0, 1, 2, 0, 2, 3]);
+          geometry.computeVertexNormals();
+          const mesh = new THREE["Mesh"](geometry, glass);
+          shell.add(mesh);
+        };
+        addGlass([
+          [-0.62, 1.59, 0.91],
+          [0.62, 1.59, 0.91],
+          [0.69, 1.04, 1.72],
+          [-0.69, 1.04, 1.72],
+        ]);
+        addGlass([
+          [-0.58, 1.59, -0.98],
+          [0.58, 1.59, -0.98],
+          [0.68, 1.04, -1.7],
+          [-0.68, 1.04, -1.7],
+        ]);
+        addBox(shell, trim, 1.66, 0.17, 0.12, 0, 0.48, 2.0);
+        addBox(shell, trim, 1.66, 0.16, 0.12, 0, 0.48, -1.98);
+        addBox(shell, trim, 0.92, 0.29, 0.07, 0, 0.69, 2.07);
+        addBox(shell, chrome, 0.42, 0.025, 0.025, 0, 0.7, 2.12);
+        for (const [z, y] of [[2.145, 0.7], [-2.12, 0.92]]) {
+          for (let ring = 0; ring < 4; ring++) {
+            const emblemRing = new THREE["Mesh"](
+              new THREE["TorusGeometry"](0.043, 0.009, 6, 12),
+              chrome,
+            );
+            emblemRing.position.set((ring - 1.5) * 0.066, y, z);
+            shell.add(emblemRing);
+          }
+        }
+        for (const side of [-1, 1]) {
+          addBox(shell, headlight, 0.28, 0.13, 0.05, side * 0.52, 0.9, 1.99);
+          addBox(shell, taillight, 0.2, 0.19, 0.055, side * 0.61, 0.89, -1.98);
+        }
+        addBox(shell, chrome, 1.25, 0.055, 0.045, 0, 0.91, 1.96);
+        addBox(shell, trim, 1.28, 0.065, 0.045, 0, 0.82, -1.94);
+        for (const z of [1.24, -1.25]) {
+          for (const side of [-1, 1]) {
+            const wheel = new THREE["Group"]();
+            wheel.position.set(side * 0.81, 0.4, z);
+            const tire = new THREE["Mesh"](
+              new THREE["CylinderGeometry"](0.39, 0.39, 0.22, 24),
+              trim,
+            );
+            tire.rotation.z = Math.PI / 2;
+            wheel.add(tire);
+            const rim = new THREE["Mesh"](
+              new THREE["CylinderGeometry"](0.235, 0.235, 0.23, 20),
+              chrome,
+            );
+            rim.rotation.z = Math.PI / 2;
+            wheel.add(rim);
+            const centerCap = new THREE["Mesh"](
+              new THREE["CylinderGeometry"](0.075, 0.075, 0.24, 16),
+              trim,
+            );
+            centerCap.rotation.z = Math.PI / 2;
+            wheel.add(centerCap);
+            for (let spoke = 0; spoke < 5; spoke++) {
+              const spokeMesh = new THREE["Mesh"](
+                new THREE["BoxGeometry"](0.025, 0.31, 0.035),
+                chrome,
+              );
+              spokeMesh.rotation.z = (spoke * Math.PI) / 5;
+              wheel.add(spokeMesh);
+            }
+            carG.add(wheel);
+            wheels.push({ g: wheel, m: tire, f: z > 0 });
+          }
+        }
+        scene.add(carG);
       }
       function buildFormula1Car() {
         carG = new THREE["Group"]();
@@ -22188,6 +22452,35 @@
           p = F["getObjectByName"](F[mM(0xd0c)] + "_Wheels");
         return v && p ? [v, p] : [F[mM(0x407)][0x0], F[mM(0x407)][0x1]];
       }
+      function colorCarMaterials(root, carId) {
+        const car = CARS.find((item) => item.id === carId),
+          baseColor = car ? car.color : 0xb9bec4;
+        root.traverse((node) => {
+          if (!node.isMesh || !node.material) return;
+          const colorMaterial = (material) => {
+            const clone = material.clone();
+            if (material.name === "Texture_Atlas") {
+              clone.color.setHex(baseColor);
+              clone.metalness = 0.24;
+              clone.roughness = 0.38;
+              clone.emissive.setHex(baseColor);
+              clone.emissiveIntensity = 0.1;
+            } else if (material.name === "Lights_Tail") {
+              clone.color.setHex(0x9b1920);
+              clone.emissive.setHex(0x300306);
+            } else if (
+              material.name === "Lights" ||
+              material.name === "Lights_Head"
+            ) {
+              clone.color.setHex(0xf1e8cc);
+            }
+            return clone;
+          };
+          node.material = Array.isArray(node.material)
+            ? node.material.map(colorMaterial)
+            : colorMaterial(node.material);
+        });
+      }
       function buildGltfCar(F) {
         const mW = r5YH,
           v = gltfScene["getObjectByName"](F);
@@ -22197,6 +22490,7 @@
           L = p["clone"](!0x0),
           B = q[mW(0x5d4)](!0x0),
           k = new THREE["Group"]();
+        colorCarMaterials(L, selectedCar);
         (k["scale"][mW(0x439)](
           F === "Ferrari_458" || F === "Lamborghini_Aventador" ? 1 : 0.01,
         ),
@@ -22226,6 +22520,169 @@
             wheels[mJ(0x7dd)]({ g: h, m: X, f: w < 0x2 });
           }),
           scene["add"](carG));
+      }
+      const CAR_LOGOS = new Map();
+      function manufacturerLogo(manufacturer) {
+        if (CAR_LOGOS.has(manufacturer)) return CAR_LOGOS.get(manufacturer);
+        const canvas = document.createElement("canvas");
+        canvas.width = 256;
+        canvas.height = 112;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Could not draw manufacturer logo");
+        const ink = "#f4f4ef",
+          blue = "#1c57a5",
+          brand = String(manufacturer || "RALLY52").toUpperCase();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = ink;
+        ctx.fillStyle = ink;
+        if (manufacturer === "Audi") {
+          for (let ring = 0; ring < 4; ring++) {
+            ctx.beginPath();
+            ctx.arc(70 + ring * 38, 43, 26, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else if (manufacturer === "BMW") {
+          ctx.beginPath();
+          ctx.arc(128, 42, 35, 0, Math.PI * 2);
+          ctx.fillStyle = "#101318";
+          ctx.fill();
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = ink;
+          ctx.stroke();
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(128, 42, 25, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.fillStyle = blue;
+          ctx.fillRect(103, 17, 50, 50);
+          ctx.fillStyle = ink;
+          ctx.beginPath();
+          ctx.moveTo(103, 17);
+          ctx.lineTo(128, 17);
+          ctx.lineTo(128, 42);
+          ctx.lineTo(103, 42);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(128, 42);
+          ctx.lineTo(153, 42);
+          ctx.lineTo(153, 67);
+          ctx.lineTo(128, 67);
+          ctx.fill();
+          ctx.restore();
+          ctx.font = "bold 16px Arial";
+          ctx.textAlign = "center";
+          ctx.fillStyle = ink;
+          ctx.fillText("BMW", 128, 13);
+        } else if (manufacturer === "Volkswagen") {
+          ctx.beginPath();
+          ctx.arc(128, 42, 33, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.font = "bold 34px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("VW", 128, 54);
+        } else if (manufacturer === "Ford") {
+          ctx.beginPath();
+          ctx.ellipse(128, 42, 53, 30, 0, 0, Math.PI * 2);
+          ctx.fillStyle = blue;
+          ctx.fill();
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = ink;
+          ctx.stroke();
+          ctx.font = "italic bold 28px Arial";
+          ctx.textAlign = "center";
+          ctx.fillStyle = ink;
+          ctx.fillText("Ford", 128, 51);
+        } else if (manufacturer === "Mitsubishi") {
+          ctx.fillStyle = "#d5262e";
+          for (const [x, y] of [[128, 16], [102, 59], [154, 59]]) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(Math.PI / 4);
+            ctx.fillRect(-12, -12, 24, 24);
+            ctx.restore();
+          }
+        } else if (manufacturer === "Toyota") {
+          for (const [x, y, rx, ry] of [
+            [128, 41, 34, 24],
+            [117, 41, 14, 21],
+            [139, 41, 14, 21],
+          ]) {
+            ctx.beginPath();
+            ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else {
+          const mark = ({
+            Renault: "◇",
+            Lancia: "L",
+            Subaru: "✦",
+            Peugeot: "P",
+            Ferrari: "F",
+            Lamborghini: "L",
+            Porsche: "P",
+            Mini: "M",
+            Hyundai: "H",
+            Suzuki: "S",
+            SEAT: "S",
+            "RALLY52": "52",
+          })[manufacturer] || brand.slice(0, 1);
+          ctx.beginPath();
+          ctx.arc(128, 42, 31, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.font = "bold 36px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText(mark, 128, 55);
+        }
+        ctx.font = "bold 14px Arial";
+        ctx.textAlign = "center";
+        ctx.fillStyle = ink;
+        ctx.fillText(brand, 128, 103);
+        const texture = new THREE["CanvasTexture"](canvas);
+        texture["encoding"] = THREE["sRGBEncoding"];
+        CAR_LOGOS.set(manufacturer, texture);
+        return texture;
+      }
+      function addManufacturerBadge(manufacturer, dims, color) {
+        if (!carG || !manufacturer) return;
+        const y = Math.max(0.42, Math.min(0.84, dims.ly || 0.68)),
+          map = manufacturerLogo(manufacturer);
+        for (const direction of [-1, 1]) {
+          const badge = new THREE["Mesh"](
+            new THREE["PlaneGeometry"](0.42, 0.19),
+            new THREE["MeshBasicMaterial"]({
+              map,
+              transparent: true,
+              side: THREE["DoubleSide"],
+              toneMapped: false,
+            }),
+          );
+          badge.position.set(
+            0,
+            y,
+            direction > 0
+              ? (dims.zf || 1.95) + 0.025
+              : (dims.zr || -1.95) - 0.025,
+          );
+          if (direction < 0) badge.rotation.y = Math.PI;
+          badge.renderOrder = 2;
+          carG.add(badge);
+        }
+        for (const side of [-1, 1]) {
+          const badge = new THREE["Mesh"](
+            new THREE["PlaneGeometry"](0.34, 0.15),
+            new THREE["MeshBasicMaterial"]({
+              map,
+              transparent: true,
+              side: THREE["DoubleSide"],
+              toneMapped: false,
+            }),
+          );
+          badge.position.set(side * 0.92, y, 0.05);
+          badge.rotation.y = side * Math.PI / 2;
+          badge.renderOrder = 2;
+          carG.add(badge);
+        }
       }
       function buildMuleCar() {
         const mf = r5YH;
@@ -69026,21 +69483,70 @@
           N.add(band);
           for (const side of [-1, 1]) {
             const panel = new THREE["Mesh"](
-              new THREE["BoxGeometry"](0.075, 0.18, 0.025),
+              new THREE["BoxGeometry"](0.15, 0.24, 0.035),
               cloth,
             );
-            panel.position.set(side * 0.115, -0.05, -0.025);
+            panel.position.set(side * 0.09, -0.045, 0.025);
             panel.rotation.z = side * 0.12;
             N.add(panel);
             for (let row = 0; row < 3; row++) {
               const stripe = new THREE["Mesh"](
-                new THREE["BoxGeometry"](0.066, 0.012, 0.03),
+                new THREE["BoxGeometry"](0.14, 0.018, 0.04),
                 red,
               );
-              stripe.position.set(side * 0.115, -0.018 - row * 0.045, -0.007);
+              stripe.position.set(side * 0.09, 0.025 - row * 0.06, 0.05);
               stripe.rotation.z = side * 0.12;
               N.add(stripe);
             }
+            for (let column = 0; column < 4; column++) {
+              const stripe = new THREE["Mesh"](
+                new THREE["BoxGeometry"](0.014, 0.23, 0.04),
+                red,
+              );
+              stripe.position.set(
+                side * 0.09 + (column - 1.5) * 0.035,
+                -0.045,
+                0.05,
+              );
+              stripe.rotation.z = side * 0.12;
+              N.add(stripe);
+            }
+          }
+          const skin = new THREE["MeshStandardMaterial"]({
+              color: 0x9a6244,
+              roughness: 0.9,
+            }),
+            eyes = new THREE["MeshStandardMaterial"]({ color: 0x201a17 }),
+            face = new THREE["Mesh"](
+              new THREE["SphereGeometry"](0.078, 12, 8),
+              skin,
+            );
+          face.scale.set(0.82, 1.05, 0.65);
+          face.position.set(0, 0.015, 0.068);
+          N.add(face);
+          const nose = new THREE["Mesh"](
+            new THREE["SphereGeometry"](0.018, 8, 6),
+            skin,
+          );
+          nose.scale.set(0.7, 0.8, 0.75);
+          nose.position.set(0, -0.005, 0.119);
+          N.add(nose);
+          for (const side of [-1, 1]) {
+            const eye = new THREE["Mesh"](
+              new THREE["SphereGeometry"](0.008, 6, 4),
+              eyes,
+            );
+            eye.position.set(side * 0.027, 0.03, 0.116);
+            N.add(eye);
+          }
+          for (const side of [-1, 1]) {
+            const cheek = new THREE["Mesh"](
+              new THREE["SphereGeometry"](0.032, 8, 6),
+              skin,
+            );
+            cheek.scale.set(0.55, 0.85, 0.85);
+            cheek.position.set(side * 0.062, 0, 0.018);
+            N.add(cheek);
           }
           const scarf = new THREE["Mesh"](
               new THREE["TorusGeometry"](0.067, 0.023, 6, 16),
