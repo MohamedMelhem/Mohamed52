@@ -21092,6 +21092,59 @@
               aspiration: "turbocharged",
             },
           },
+          bmwm4: {
+            name: "BMW M4 Competition",
+            year: 2024,
+            manufacturer: "BMW",
+            era: "modern",
+            performance: { acceleration: 1.45, topSpeed: 1.38, handling: 1.22 },
+            engine: {
+              type: "inline-6",
+              layout: "i6",
+              cylinders: 6,
+              displacement: 3.0,
+              maxRPM: 7000,
+              idleRPM: 750,
+              turbo: true,
+              turboSize: "large",
+              aspiration: "turbocharged",
+            },
+          },
+          gokart: {
+            name: "Racing Go-Kart",
+            year: 2025,
+            manufacturer: "Kart",
+            era: "special",
+            performance: { acceleration: 1.55, topSpeed: 0.88, handling: 1.7 },
+            engine: {
+              type: "single-cylinder",
+              layout: "i4",
+              cylinders: 1,
+              displacement: 0.3,
+              maxRPM: 11500,
+              idleRPM: 1700,
+              turbo: false,
+              aspiration: "naturally_aspirated",
+            },
+          },
+          tank: {
+            name: "Mohika52 Rally Tank",
+            year: 2025,
+            manufacturer: "Mohika52",
+            era: "special",
+            performance: { acceleration: 0.72, topSpeed: 0.65, handling: 0.75 },
+            engine: {
+              type: "V8 diesel",
+              layout: "v8",
+              cylinders: 8,
+              displacement: 12.0,
+              maxRPM: 2800,
+              idleRPM: 650,
+              turbo: true,
+              turboSize: "large",
+              aspiration: "turbocharged",
+            },
+          },
           mule: {
             name: r5YH(0x396),
             year: 0x7ea,
@@ -21142,6 +21195,9 @@
           ferrari458: { name: "Ferrari 458 Italia", manufacturer: "Ferrari", color: 0xd81e27 },
           lamborghiniaventador: { name: "Lamborghini Aventador", manufacturer: "Lamborghini", color: 0xf3bf24 },
           formula1: { name: "Mohika52 Formula 1", manufacturer: "Mohika52", color: 0xc7192d },
+          bmwm4: { name: "BMW M4 Competition", manufacturer: "BMW", color: 0x2367bc },
+          gokart: { name: "Racing Go-Kart", manufacturer: "Kart", color: 0xf0c020 },
+          tank: { name: "Mohika52 Rally Tank", manufacturer: "Mohika52", color: 0x536b32 },
           mule: { name: "Mohika52 Prototype", manufacturer: "Mohika52", color: 0xd82020 },
         },
         CARS = carKeys["map"]((F) => ({
@@ -21558,8 +21614,10 @@
           ? buildFormula1Car()
           : F && F["id"] === "a2"
             ? buildAudiA2Car(F["color"])
-            : F && F[ma(0x1f2)] && gltfScene
-              ? buildGltfCar(F["node"])
+            : F && ["bmwm4", "gokart", "tank"].includes(F["id"])
+              ? buildCustomCar(F["id"], F["color"])
+              : F && F[ma(0x1f2)] && gltfScene
+                ? buildGltfCar(F["node"])
               : buildMuleCar(),
           installWheels(),
           !paintMesh && body && body[ma(0xd59)] && (paintMesh = body),
@@ -21927,6 +21985,158 @@
             wheel.add(rim);
             carG.add(wheel);
             wheels.push({ g: wheel, m: tire, f: z > 0 });
+          }
+        }
+        scene.add(carG);
+      }
+      function buildCustomCar(id, color) {
+        carG = new THREE["Group"]();
+        carG["rotation"]["order"] = "YXZ";
+        body = new THREE["Group"]();
+        lamps = null;
+        carG.add(body);
+        const paint = new THREE["MeshStandardMaterial"]({
+            color: color || 0x2367bc,
+            metalness: id === "gokart" ? 0.16 : 0.32,
+            roughness: 0.34,
+          }),
+          glass = new THREE["MeshStandardMaterial"]({
+            color: 0x172b3a,
+            metalness: 0.18,
+            roughness: 0.2,
+          }),
+          rubber = new THREE["MeshStandardMaterial"]({
+            color: 0x111214,
+            roughness: 0.9,
+          }),
+          trim = new THREE["MeshStandardMaterial"]({
+            color: 0x202326,
+            metalness: 0.2,
+            roughness: 0.7,
+          }),
+          metal = new THREE["MeshStandardMaterial"]({
+            color: 0xc3c8cc,
+            metalness: 0.72,
+            roughness: 0.28,
+          }),
+          light = new THREE["MeshStandardMaterial"]({
+            color: 0xf3edcf,
+            emissive: 0x453d27,
+          }),
+          tailLight = new THREE["MeshStandardMaterial"]({
+            color: 0xc31f28,
+            emissive: 0x390608,
+          }),
+          add = (geometry, material, x, y, z, parent = body) => {
+            const mesh = new THREE["Mesh"](geometry, material);
+            mesh.position.set(x, y, z);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            parent.add(mesh);
+            return mesh;
+          },
+          box = (width, height, depth, x, y, z, material = paint) =>
+            add(new THREE["BoxGeometry"](width, height, depth), material, x, y, z),
+          wheel = (x, y, z, radius, width) => {
+            const mount = new THREE["Group"](),
+              tire = new THREE["Mesh"](
+                new THREE["CylinderGeometry"](radius, radius, width, 16),
+                rubber,
+              ),
+              rim = new THREE["Mesh"](
+                new THREE["CylinderGeometry"](
+                  radius * 0.55,
+                  radius * 0.55,
+                  width + 0.01,
+                  12,
+                ),
+                metal,
+              );
+            mount.position.set(x, y, z);
+            tire.rotation.z = Math.PI / 2;
+            rim.rotation.z = Math.PI / 2;
+            mount.add(tire, rim);
+            for (let spoke = 0; spoke < 5; spoke++) {
+              const spokeMesh = new THREE["Mesh"](
+                new THREE["BoxGeometry"](width + 0.015, radius, 0.035),
+                metal,
+              );
+              spokeMesh.rotation.x = (spoke * Math.PI) / 5;
+              mount.add(spokeMesh);
+            }
+            carG.add(mount);
+            wheels.push({ g: mount, m: tire, f: z > 0 });
+          };
+        if (id === "bmwm4") {
+          paintMesh = box(1.82, 0.42, 3.75, 0, 0.68, 0);
+          box(1.72, 0.22, 1.12, 0, 0.83, 1.18);
+          box(1.68, 0.2, 0.7, 0, 0.82, -1.48);
+          box(1.47, 0.46, 1.52, 0, 1.0, -0.13);
+          box(1.3, 0.08, 0.72, 0, 1.27, -0.18);
+          box(1.4, 0.24, 0.035, 0, 1.08, 0.66, glass).rotation.x = -0.32;
+          box(1.35, 0.22, 0.035, 0, 1.08, -0.9, glass).rotation.x = 0.32;
+          for (const side of [-1, 1]) {
+            box(0.035, 0.25, 0.98, side * 0.75, 1.08, -0.12, glass);
+            box(0.06, 0.34, 0.16, side * 0.55, 0.79, 1.91, light);
+            box(0.06, 0.23, 0.12, side * 0.62, 0.78, -1.91, tailLight);
+            box(0.08, 0.11, 0.7, side * 0.88, 0.5, 0, trim);
+            box(0.18, 0.23, 0.035, side * 0.13, 0.69, 1.91, trim);
+            wheel(side * 0.91, 0.4, 1.18, 0.38, 0.24);
+            wheel(side * 0.91, 0.4, -1.22, 0.38, 0.24);
+          }
+          box(1.78, 0.13, 0.14, 0, 0.48, 1.92, trim);
+          box(1.76, 0.12, 0.14, 0, 0.49, -1.91, trim);
+          box(1.34, 0.06, 0.24, 0, 1.31, -1.56, trim);
+        } else if (id === "gokart") {
+          paintMesh = box(1.15, 0.2, 1.75, 0, 0.28, -0.08);
+          add(new THREE["ConeGeometry"](0.32, 0.88, 4).rotateX(Math.PI / 2), paint, 0, 0.32, 0.78);
+          box(0.44, 0.43, 0.46, 0, 0.54, -0.2, trim);
+          box(0.48, 0.26, 0.42, 0, 0.45, -0.78, metal);
+          box(1.2, 0.07, 0.14, 0, 0.2, 1.2, metal);
+          box(1.2, 0.07, 0.14, 0, 0.2, -1.1, metal);
+          for (const side of [-1, 1]) {
+            box(0.1, 0.12, 0.84, side * 0.61, 0.31, -0.06, paint);
+            wheel(side * 0.69, 0.22, 0.66, 0.22, 0.19);
+            wheel(side * 0.69, 0.22, -0.7, 0.27, 0.23);
+          }
+          const steering = add(
+            new THREE["TorusGeometry"](0.16, 0.025, 6, 14),
+            trim,
+            0,
+            0.62,
+            0.43,
+          );
+          steering.rotation.x = Math.PI / 2;
+        } else if (id === "tank") {
+          const track = new THREE["MeshStandardMaterial"]({
+              color: 0x202321,
+              roughness: 0.94,
+            }),
+            olive = new THREE["MeshStandardMaterial"]({
+              color: 0x687d3b,
+              roughness: 0.7,
+            });
+          paintMesh = box(1.72, 0.55, 2.65, 0, 0.65, 0, paint);
+          box(1.58, 0.34, 0.72, 0, 0.84, 1.18, olive).rotation.x = -0.18;
+          box(1.9, 0.58, 2.7, 0, 0.4, 0, track);
+          for (const side of [-1, 1]) {
+            box(0.24, 0.62, 2.55, side * 0.97, 0.42, 0, track);
+            for (const z of [-0.76, 0.76]) {
+              wheel(side * 1.08, 0.34, z, 0.27, 0.2);
+            }
+          }
+          add(new THREE["CylinderGeometry"](0.6, 0.66, 0.3, 12), olive, 0, 1.04, -0.08);
+          box(0.82, 0.25, 0.75, 0, 1.23, -0.08, paint);
+          add(
+            new THREE["CylinderGeometry"](0.055, 0.08, 1.8, 10).rotateX(Math.PI / 2),
+            trim,
+            0,
+            1.22,
+            1.12,
+          );
+          box(0.12, 0.13, 0.18, 0, 1.22, 2.03, metal);
+          for (const side of [-1, 1]) {
+            box(0.05, 0.16, 0.3, side * 0.61, 0.68, 1.42, light);
           }
         }
         scene.add(carG);
@@ -23546,15 +23756,19 @@
         if (!F["lampSets"]) {
           F[bF(0xfa9)] = findTailLamps(F);
           const q = v["attributes"][bF(0x230)];
-          q[bF(0x89a)]["fill"](0x0);
-          for (const L of F["lampSets"])
-            for (const B of L)
-              (setLocked(B),
-                (q[bF(0x89a)][0x3 * B] =
-                  q["array"][0x3 * B + 0x1] =
-                  q["array"][0x3 * B + 0x2] =
-                    0x1));
-          q[bF(0x7ad)] = !0x0;
+          if (!q || !q["array"]) {
+            F["lampSets"] = [];
+          } else {
+            q[bF(0x89a)]["fill"](0x0);
+            for (const L of F["lampSets"])
+              for (const B of L)
+                (setLocked(B),
+                  (q[bF(0x89a)][0x3 * B] =
+                    q["array"][0x3 * B + 0x1] =
+                    q["array"][0x3 * B + 0x2] =
+                      0x1));
+            q[bF(0x7ad)] = !0x0;
+          }
         }
         if (!F[bF(0xfa9)]["length"]) {
           const k = carDims;
@@ -23765,6 +23979,9 @@
         "fester17",
         "teetee",
         "formula1",
+        "bmwm4",
+        "gokart",
+        "tank",
         "mule",
       ];
       CARS["sort"](
@@ -23780,6 +23997,9 @@
           "ferrari458",
           "lamborghiniaventador",
           "formula1",
+          "bmwm4",
+          "gokart",
+          "tank",
         ],
         thumbs = {};
       let garageBuiltFor = "",
@@ -23794,8 +24014,11 @@
             paintMesh: paintMesh,
             w: wheels[bn(0xdfc)](),
           };
-          ((wheels["length"] = 0x0),
-            "formula1" == F["id"] ? buildFormula1Car() : buildMuleCar());
+          wheels["length"] = 0x0;
+          if (F["id"] === "formula1") buildFormula1Car();
+          else if (["bmwm4", "gokart", "tank"].includes(F["id"]))
+            buildCustomCar(F["id"], F["color"]);
+          else buildMuleCar();
           const B = carG;
           if ((scene["remove"](B), lamps && lamps["cn"])) {
             for (const k of lamps["cn"]) k["visible"] = !0x1;
@@ -73100,7 +73323,7 @@
       }
       function garageCrew() {
         const Fvc = r5YH;
-        if ($("garage")["style"]["display"] !== "flex") {
+        if ($("garage")["style"]["display"] !== "flex" && state !== "title") {
           if (GCREW["F"]) GCREW["F"]["G"]["visible"] = !0x1;
           return;
         }
