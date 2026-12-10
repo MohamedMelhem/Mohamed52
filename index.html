@@ -69459,7 +69459,7 @@
               side: THREE["DoubleSide"],
             }),
             red = new THREE["MeshStandardMaterial"]({
-              color: 0x9f2020,
+              color: 0xc9222a,
               roughness: 0.9,
               side: THREE["DoubleSide"],
             }),
@@ -69481,6 +69481,27 @@
           band.rotation.x = Math.PI / 2;
           band.position.set(0, 0.115, 0);
           N.add(band);
+          const rearPanel = new THREE["Mesh"](
+            new THREE["BoxGeometry"](0.2, 0.21, 0.035),
+            cloth,
+          );
+          rearPanel.position.set(0, -0.045, -0.105);
+          N.add(rearPanel);
+          for (let row = 0; row < 4; row++) {
+            for (let column = 0; column < 4; column++) {
+              if ((row + column) % 2 !== 0) continue;
+              const square = new THREE["Mesh"](
+                new THREE["BoxGeometry"](0.05, 0.05, 0.04),
+                red,
+              );
+              square.position.set(
+                -0.075 + column * 0.05,
+                0.03 - row * 0.05,
+                -0.128,
+              );
+              N.add(square);
+            }
+          }
           for (const side of [-1, 1]) {
             const panel = new THREE["Mesh"](
               new THREE["BoxGeometry"](0.15, 0.24, 0.035),
