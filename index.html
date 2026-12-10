@@ -24624,15 +24624,15 @@
         const v = gltfScene[bn(0x3fc)](F["node"]);
         if (!v || v[bn(0x407)][bn(0xd48)] < 0x2) return null;
         const p = new THREE["Group"](),
-          [body, wheels] = carParts(v).map((part) => part.clone(true));
-        colorCarMaterials(body, F["id"]);
+          [gltfBody, gltfWheels] = carParts(v).map((part) => part.clone(true));
+        colorCarMaterials(gltfBody, F["id"]);
         p["scale"]["setScalar"](
           F["node"] === "Ferrari_458" ||
             F["node"] === "Lamborghini_Aventador"
             ? 1
             : 0.01,
         );
-        p.add(body, wheels);
+        p.add(gltfBody, gltfWheels);
         const q = new THREE[bn(0x952)]();
         return (q["add"](p), q);
       }
