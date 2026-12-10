@@ -69569,6 +69569,24 @@
             cheek.position.set(side * 0.062, 0, 0.018);
             N.add(cheek);
           }
+          const facialHair = new THREE["MeshStandardMaterial"]({
+              color: 0x38251d,
+              roughness: 1,
+            }),
+            beard = new THREE["Mesh"](
+              new THREE["SphereGeometry"](0.062, 8, 6),
+              facialHair,
+            );
+          beard.scale.set(0.92, 0.72, 0.38);
+          beard.position.set(0, -0.043, 0.105);
+          N.add(beard);
+          const moustache = new THREE["Mesh"](
+            new THREE["SphereGeometry"](0.023, 8, 4),
+            facialHair,
+          );
+          moustache.scale.set(1, 0.5, 0.4);
+          moustache.position.set(0, -0.01, 0.123);
+          N.add(moustache);
           const scarf = new THREE["Mesh"](
               new THREE["TorusGeometry"](0.067, 0.023, 6, 16),
               red,
