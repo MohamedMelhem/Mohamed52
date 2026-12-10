@@ -17,7 +17,7 @@
 <script src="anl-pages.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="bar"><a class="brand" href="/home" aria-label="Mohika52 home">RALLY<b>52</b></a><nav class="main" aria-label="Main"><a href="/home">Home</a><a href="/how-to-play">How to play</a><a href="/stages">Stages</a><a href="/cars">Cars</a><a href="/driving-guide">Guide</a><a href="/support" aria-current="page">Support</a><a href="/about">About</a></nav><a class="cta top" href="/">Race now</a></div></header>
+<header class="site"><div class="bar"><a class="brand" href="/home" aria-label="Mohika52 home">Mohika<b>52</b></a><nav class="main" aria-label="Main"><a href="/home">Home</a><a href="/how-to-play">How to play</a><a href="/stages">Stages</a><a href="/cars">Cars</a><a href="/driving-guide">Guide</a><a href="/support" aria-current="page">Support</a><a href="/about">About</a></nav><a class="cta top" href="/">Race now</a></div></header>
 <main id="main">
 <div class="hero"><span class="tag">Help</span><h1>Support</h1>
 <p class="lead">Quick answers to the most common questions. If yours isn&rsquo;t here, email us and a real person will read it.</p>

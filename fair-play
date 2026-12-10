@@ -17,7 +17,7 @@
 <script src="anl-pages.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="bar"><a class="brand" href="/home" aria-label="Mohika52 home">RALLY<b>52</b></a><nav class="main" aria-label="Main"><a href="/home">Home</a><a href="/how-to-play">How to play</a><a href="/stages">Stages</a><a href="/cars">Cars</a><a href="/driving-guide">Guide</a><a href="/support">Support</a><a href="/about">About</a></nav><a class="cta top" href="/">Race now</a></div></header>
+<header class="site"><div class="bar"><a class="brand" href="/home" aria-label="Mohika52 home">Mohika<b>52</b></a><nav class="main" aria-label="Main"><a href="/home">Home</a><a href="/how-to-play">How to play</a><a href="/stages">Stages</a><a href="/cars">Cars</a><a href="/driving-guide">Guide</a><a href="/support">Support</a><a href="/about">About</a></nav><a class="cta top" href="/">Race now</a></div></header>
 <main id="main">
 <div class="hero"><span class="tag">Rules</span><h1>Fair play</h1>
 <p class="lead">Everyone races the same stage on the same day, so a time only means something if it was set honestly. These are the rules that protect it.</p></div>

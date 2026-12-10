@@ -96,7 +96,7 @@ main.hm{max-width:none;padding:0}
 <script src="anl-pages.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="bar"><a class="brand" href="/home" aria-label="Mohika52 home">RALLY<b>52</b></a><nav class="main" aria-label="Main"><a href="/home" aria-current="page">Home</a><a href="/how-to-play">How to play</a><a href="/stages">Stages</a><a href="/cars">Cars</a><a href="/driving-guide">Guide</a><a href="/support">Support</a><a href="/about">About</a></nav><a class="cta top" href="/">Race now</a></div></header>
+<header class="site"><div class="bar"><a class="brand" href="/home" aria-label="Mohika52 home">Mohika<b>52</b></a><nav class="main" aria-label="Main"><a href="/home" aria-current="page">Home</a><a href="/how-to-play">How to play</a><a href="/stages">Stages</a><a href="/cars">Cars</a><a href="/driving-guide">Guide</a><a href="/support">Support</a><a href="/about">About</a></nav><a class="cta top" href="/">Race now</a></div></header>
 <main id="main" class="hm">
 <div class="hHero">
 <video class="hBg" autoplay muted loop playsinline preload="metadata" poster="/media/hero-clip.jpg" aria-label="A Mohika52 run: a rally car drifting through a forest stage"><source src="/media/hero-clip.mp4" type="video/mp4"><source src="/media/hero-clip.webm" type="video/webm"></video>

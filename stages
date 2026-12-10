@@ -17,7 +17,7 @@
 <script src="anl-pages.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="bar"><a class="brand" href="/home" aria-label="Mohika52 home">RALLY<b>52</b></a><nav class="main" aria-label="Main"><a href="/home">Home</a><a href="/how-to-play">How to play</a><a href="/stages" aria-current="page">Stages</a><a href="/cars">Cars</a><a href="/driving-guide">Guide</a><a href="/support">Support</a><a href="/about">About</a></nav><a class="cta top" href="/">Race now</a></div></header>
+<header class="site"><div class="bar"><a class="brand" href="/home" aria-label="Mohika52 home">Mohika<b>52</b></a><nav class="main" aria-label="Main"><a href="/home">Home</a><a href="/how-to-play">How to play</a><a href="/stages" aria-current="page">Stages</a><a href="/cars">Cars</a><a href="/driving-guide">Guide</a><a href="/support">Support</a><a href="/about">About</a></nav><a class="cta top" href="/">Race now</a></div></header>
 <main id="main">
 <div class="hero"><span class="tag">Guide</span><h1>The stages</h1>
 <p class="lead">Every day Mohika52 builds one new stage <span data-pre>in one of seven countries</span><span data-nov>in one of thirteen countries</span>. Each country has its own road, its own surface and its own scenery, so knowing where you are racing is half the job.</p></div>
