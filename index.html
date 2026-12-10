@@ -21074,6 +21074,24 @@
               aspiration: "naturally_aspirated",
             },
           },
+          formula1: {
+            name: "RALLY52 Formula 1",
+            year: 2026,
+            manufacturer: "RALLY52",
+            era: "formula1",
+            performance: { acceleration: 1.55, topSpeed: 1.62, handling: 1.5 },
+            engine: {
+              type: "turbocharged V6 hybrid",
+              layout: "v6",
+              cylinders: 6,
+              displacement: 1.6,
+              maxRPM: 15000,
+              idleRPM: 4500,
+              turbo: true,
+              turboSize: "large",
+              aspiration: "turbocharged",
+            },
+          },
           mule: {
             name: r5YH(0x396),
             year: 0x7ea,
@@ -21485,9 +21503,11 @@
         const ma = r5YH;
         paintMesh = null;
         const F = CARS["find"]((v) => v["id"] == selectedCar);
-        (F && F[ma(0x1f2)] && gltfScene
-          ? buildGltfCar(F["node"])
-          : buildMuleCar(),
+        (F && F["id"] === "formula1"
+          ? buildFormula1Car()
+          : F && F[ma(0x1f2)] && gltfScene
+            ? buildGltfCar(F["node"])
+            : buildMuleCar(),
           installWheels(),
           !paintMesh && body && body[ma(0xd59)] && (paintMesh = body),
           (carDims = measureCar()),
@@ -21497,6 +21517,155 @@
           preparePaint(),
           prepareStickerPaint(),
           buildBrakeLamps());
+      }
+      function buildFormula1Car() {
+        carG = new THREE["Group"]();
+        carG["rotation"]["order"] = "YXZ";
+        lamps = null;
+        const red = new THREE["MeshStandardMaterial"]({
+            color: 0xc7192d,
+            metalness: 0.38,
+            roughness: 0.27,
+          }),
+          carbon = new THREE["MeshStandardMaterial"]({
+            color: 0x17191c,
+            metalness: 0.2,
+            roughness: 0.72,
+          }),
+          rubber = new THREE["MeshStandardMaterial"]({
+            color: 0x111113,
+            roughness: 0.88,
+          }),
+          silver = new THREE["MeshStandardMaterial"]({
+            color: 0xb7bbc0,
+            metalness: 0.78,
+            roughness: 0.24,
+          }),
+          bodyRoot = new THREE["Group"](),
+          addBodyPart = (geometry, material, x, y, z, parent = bodyRoot) => {
+            const mesh = new THREE["Mesh"](geometry, material);
+            mesh.position.set(x, y, z);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            parent.add(mesh);
+            return mesh;
+          };
+        body = bodyRoot;
+        carG.add(body);
+        addBodyPart(
+          new THREE["BoxGeometry"](0.95, 0.38, 2.45),
+          red,
+          0,
+          0.48,
+          -0.08,
+        );
+        addBodyPart(
+          new THREE["ConeGeometry"](0.25, 2.2, 10).rotateX(Math.PI / 2),
+          red,
+          0,
+          0.5,
+          1.57,
+        );
+        for (const side of [-1, 1]) {
+          addBodyPart(
+            new THREE["BoxGeometry"](0.58, 0.38, 1.15),
+            red,
+            side * 0.66,
+            0.51,
+            -0.2,
+          );
+          addBodyPart(
+            new THREE["BoxGeometry"](0.07, 0.32, 0.52),
+            carbon,
+            side * 1.06,
+            0.36,
+            1.92,
+          );
+          addBodyPart(
+            new THREE["BoxGeometry"](0.07, 0.48, 0.42),
+            carbon,
+            side * 0.88,
+            1.16,
+            -1.96,
+          );
+        }
+        addBodyPart(
+          new THREE["BoxGeometry"](0.58, 0.62, 1.05),
+          red,
+          0,
+          0.75,
+          -0.91,
+        );
+        addBodyPart(
+          new THREE["BoxGeometry"](2.3, 0.08, 0.46),
+          carbon,
+          0,
+          0.25,
+          2.12,
+        );
+        addBodyPart(
+          new THREE["BoxGeometry"](2.1, 0.06, 0.38),
+          red,
+          0,
+          0.34,
+          1.98,
+        );
+        addBodyPart(
+          new THREE["BoxGeometry"](1.95, 0.1, 0.36),
+          carbon,
+          0,
+          1.36,
+          -2.02,
+        );
+        addBodyPart(
+          new THREE["BoxGeometry"](1.62, 0.08, 0.3),
+          red,
+          0,
+          1.48,
+          -2.02,
+        );
+        addBodyPart(
+          new THREE["CylinderGeometry"](0.25, 0.25, 0.08, 20),
+          carbon,
+          0,
+          0.7,
+          0.03,
+        );
+        const haloPath = new THREE["CatmullRomCurve3"]([
+          new THREE["Vector3"](-0.22, 0.79, 0.13),
+          new THREE["Vector3"](-0.2, 1.13, 0.13),
+          new THREE["Vector3"](0, 1.2, 0.13),
+          new THREE["Vector3"](0.2, 1.13, 0.13),
+          new THREE["Vector3"](0.22, 0.79, 0.13),
+        ]);
+        addBodyPart(
+          new THREE["TubeGeometry"](haloPath, 20, 0.025, 8, false),
+          silver,
+          0,
+          0,
+          0,
+        );
+        for (const z of [1.32, -1.32]) {
+          for (const side of [-1, 1]) {
+            const wheel = new THREE["Group"]();
+            wheel.position.set(side * 1.0, 0.36, z);
+            const tire = new THREE["Mesh"](
+              new THREE["CylinderGeometry"](0.36, 0.36, 0.34, 24),
+              rubber,
+            );
+            tire.rotation.z = Math.PI / 2;
+            wheel.add(tire);
+            const rim = new THREE["Mesh"](
+              new THREE["CylinderGeometry"](0.2, 0.2, 0.35, 20),
+              silver,
+            );
+            rim.rotation.z = Math.PI / 2;
+            wheel.add(rim);
+            carG.add(wheel);
+            wheels.push({ g: wheel, m: tire, f: z > 0 });
+          }
+        }
+        scene.add(carG);
       }
       let carDims = {
         x0: -0.95,
@@ -22473,6 +22642,10 @@
           (F["cw"] = []));
         const v = wheelFor(selectedCar);
         ((F["wk"] = v["s"] + v["c"]), (wheels[b0(0xd48)] = 0x0));
+        if ("formula1" == selectedCar) {
+          F["base"]["forEach"]((k) => (k["g"]["visible"] = !0x0));
+          return void wheels["push"](...F["base"]);
+        }
         const p = "stock" == v["s"];
         if ((F["base"]["forEach"]((k) => (k["g"]["visible"] = p)), p))
           return void wheels["push"](...F["base"]);
@@ -23134,6 +23307,7 @@
         "oddis1",
         "fester17",
         "teetee",
+        "formula1",
         "mule",
       ];
       CARS["sort"](
@@ -23143,7 +23317,13 @@
       const GCARS = CARS["filter"](
           (F) => r5YH(0x7b8) != F["id"] && !HIDDEN_CARS["includes"](F["id"]),
         ),
-        NEW_CARS = [r5YH(0x932), "fiddle", "ferrari458", "lamborghiniaventador"],
+        NEW_CARS = [
+          r5YH(0x932),
+          "fiddle",
+          "ferrari458",
+          "lamborghiniaventador",
+          "formula1",
+        ],
         thumbs = {};
       let garageBuiltFor = "",
         revDeb = 0x0;
@@ -23157,7 +23337,8 @@
             paintMesh: paintMesh,
             w: wheels[bn(0xdfc)](),
           };
-          ((wheels["length"] = 0x0), buildMuleCar());
+          ((wheels["length"] = 0x0),
+            "formula1" == F["id"] ? buildFormula1Car() : buildMuleCar());
           const B = carG;
           if ((scene["remove"](B), lamps && lamps["cn"])) {
             for (const k of lamps["cn"]) k["visible"] = !0x1;
@@ -68861,6 +69042,19 @@
               N.add(stripe);
             }
           }
+          const scarf = new THREE["Mesh"](
+              new THREE["TorusGeometry"](0.067, 0.023, 6, 16),
+              red,
+            ),
+            scarfTail = new THREE["Mesh"](
+              new THREE["BoxGeometry"](0.14, 0.16, 0.025),
+              red,
+            );
+          scarf.rotation.x = Math.PI / 2;
+          scarf.position.set(0, -0.015, 0.015);
+          scarfTail.position.set(0, -0.13, 0.07);
+          scarfTail.rotation.z = -0.08;
+          N.add(scarf, scarfTail);
         }
         const x = (F2) => {
             const FFV = FFr,
@@ -70888,6 +71082,8 @@
           );
         }
         CK["drv"]["head"]["visible"] = !0x1;
+        CK["drv"]["G"]["visible"] = !0x1;
+        CK["hideDriver"] = !0x0;
         for (const ps of CK[Fv4(0xa3d)]["legs"]) {
           const pP = ps["geometry"][Fv4(0xc9b)]["color"];
           for (let pc = 0x0; pc < pP[Fv4(0xd71)]; pc++)
@@ -71569,8 +71765,8 @@
           }
           const Y = J > 0.02,
             G = v && CK["noArms"];
-          ((V["m"]["visible"] = !Y && !G),
-            (j["hd"]["visible"] = Y && !G),
+          ((V["m"]["visible"] = !CK["hideDriver"] && !Y && !G),
+            (j["hd"]["visible"] = !CK["hideDriver"] && Y && !G),
             ckFigArm(P, j, M[Fvn(0x56a)](P["G"][Fvn(0x3a5)])));
         }
         const y = Math[Fvn(0x349)](0x1, C / B[Fvn(0xfd1)]);
@@ -72315,6 +72511,10 @@
       const GCREW = { F: null, key: "" };
       function garageCrew() {
         const Fvc = r5YH;
+        if ($("garage")["style"]["display"] !== "flex") {
+          if (GCREW["F"]) GCREW["F"]["G"]["visible"] = !0x1;
+          return;
+        }
         if (!(carG && gltfScene))
           return void (GCREW["F"] && (GCREW["F"]["G"]["visible"] = !0x1));
         const F = ckStyle(selectedCar) || COCKPIT_STYLES[Fvc(0x389)],
