@@ -1757,6 +1757,11 @@
         font-size: 14px;
         text-shadow: 2px 2px 0 #000;
       }
+      #acct .premChip,
+      #acct [aria-label="Sign in"],
+      #acct [aria-label="Sign in or create account"] {
+        display: none !important;
+      }
       #attLine {
         font-size: 14px;
         text-shadow: 2px 2px 0 #000;
@@ -20769,6 +20774,7 @@
             year: 1999,
             manufacturer: "Audi",
             era: "modern",
+            performance: { acceleration: 1.04, topSpeed: 1.03, handling: 1.12 },
             engine: {
               type: "inline-4",
               layout: "i4",
@@ -20782,10 +20788,11 @@
           },
           a5: {
             name: "Audi A5",
-            node: "ARC_04",
+            node: "ARC_06",
             year: 2007,
             manufacturer: "Audi",
             era: "modern",
+            performance: { acceleration: 1.12, topSpeed: 1.12, handling: 1.08 },
             engine: {
               type: "inline-4",
               layout: "i4",
@@ -21175,18 +21182,41 @@
 
         const wheels = new THREE.Group();
         wheels.name = wrapperName + "_Wheels";
-        const wheelNames = ferrari
-          ? ["wheel_rr", "wheel_rl", "wheel_fr", "wheel_fl"]
-          : ["Obj_Tyre_RR", "Obj_Tyre_RL", "Obj_Tyre_FR", "Obj_Tyre_FL"];
-        for (const wheelName of wheelNames) {
-          const wheel = source.getObjectByName(wheelName);
-          if (wheel) wheels.add(wheel.clone(true));
+        if (ferrari) {
+          for (const wheelName of ["wheel_rr", "wheel_rl", "wheel_fr", "wheel_fl"]) {
+            const wheel = source.getObjectByName(wheelName);
+            if (wheel) {
+              const wheelGroup = new THREE.Group();
+              wheelGroup.name = wheelName;
+              wheelGroup.add(wheel.clone(true));
+              wheels.add(wheelGroup);
+            }
+          }
+        } else {
+          for (const side of ["RR", "RL", "FR", "FL"]) {
+            const wheelGroup = new THREE.Group();
+            wheelGroup.name = "Wheel_" + side;
+            for (const suffix of ["Tyre", "WheelHub", "Rim_T0A", "Rim_T0B"]) {
+              const wheelName =
+                suffix === "Tyre" || suffix === "WheelHub"
+                  ? "Obj_" + suffix + "_" + side
+                  : "Obj_" + suffix + "_" + side;
+              const wheel = source.getObjectByName(wheelName);
+              if (wheel) wheelGroup.add(wheel.clone(true));
+            }
+            if (wheelGroup.children.length) wheels.add(wheelGroup);
+          }
         }
 
         wrapper.add(body, wheels);
         wrapper.updateMatrixWorld(true);
         const box = new THREE.Box3().setFromObject(wrapper);
         const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        body.position.sub(new THREE.Vector3(center.x, 0, center.z));
+        wheels.position.sub(new THREE.Vector3(center.x, 0, center.z));
+        body.rotation.set(0, 0, 0);
+        wheels.rotation.set(0, 0, 0);
         const length = Math.max(size.x, size.z);
         if (length > 0) {
           const scale = 4.2 / length;
@@ -68024,16 +68054,16 @@
             hn: F["harness"],
             W: ckItem(FFs(0x728), L("wheel")) || ckItem("wheel", q[FFs(0x728)]),
             KN: k,
-            pat: CK_PAT[L(FFs(0xd43))] ? L("pat") : q[FFs(0xd43)],
-            hel: ckItem("hel", L(FFs(0xe3c))) ? L("hel") : q["hel"],
-            A: B("sA"),
-            B: B("sB"),
-            C: B("sC"),
-            hA: B("hA"),
-            hB: B("hB"),
-            vz: B("vz"),
-            gl: B("gl"),
-            bt: B("bt"),
+            pat: "solid",
+            hel: "open",
+            A: [0.97, 0.96, 0.91],
+            B: [0.97, 0.96, 0.91],
+            C: [0.97, 0.96, 0.91],
+            hA: [0.97, 0.96, 0.91],
+            hB: [0.72, 0.08, 0.06],
+            vz: [0.43, 0.25, 0.14],
+            gl: [0.97, 0.96, 0.91],
+            bt: [0.16, 0.09, 0.05],
             wRim: ckHex(p["wRim"]),
             wGrip: ckHex(p["wGrip"]),
             wHub: ckHex(p["wHub"]),
@@ -78186,9 +78216,11 @@
       function canStartRun() {
         const FBI = r5YH;
         return (
-          !!RD["api"] &&
           ("test" == RD[FBI(0xce5)] ||
-            ("archive" == RD["mode"] ? true : rdAtt(todayDay())["left"] > 0x0))
+            (RD["sess"] && RD["sess"]["guest"]) ||
+            ("archive" == RD["mode"]
+              ? true
+              : rdAtt(todayDay())["left"] > 0x0))
         );
       }
       let runSeq = 0x0;
@@ -78211,11 +78243,15 @@
         (runStatReset(), (RD["run"] = null));
         const F = ++runSeq;
         if ("test" == RD["mode"]) return "ok";
-        if ("archive" == RD["mode"]) {
+        if (
+          "archive" == RD["mode"] ||
+          (RD["sess"] && RD["sess"]["guest"]) ||
+          !RD["api"]
+        ) {
           RD["run"] = {
             runId: "local-" + Date.now(),
             day: dayNo,
-            archive: true,
+            archive: "archive" == RD["mode"],
             car: selectedCar,
           };
           return "ok";
@@ -78260,7 +78296,13 @@
             try {
               ANL["track"](FBu(0x101b), {});
             } catch (k) {}
-            return FBu(0x7e2);
+            RD["run"] = {
+              runId: "guest-" + Date.now(),
+              day: v,
+              archive: "archive" == RD["mode"],
+              car: p,
+            };
+            return "ok";
           }
           const B = L && "no_attempts" == L["code"];
           return L &&
