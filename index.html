@@ -14017,6 +14017,7 @@
     </script>
     <script src="vendor/three-r128.min.js"></script>
     <script src="vendor/GLTFLoader-r128.js"></script>
+    <script src="vendor/DRACOLoader-r128.js"></script>
     <script>
       const r4k = r4v;
       (function (F, v) {
@@ -21034,6 +21035,7 @@
             year: 2009,
             manufacturer: "Ferrari",
             era: "supercar",
+            performance: { acceleration: 1.35, topSpeed: 1.35, handling: 1.12 },
             engine: {
               type: "v8",
               layout: "v8",
@@ -21052,6 +21054,7 @@
             year: 2011,
             manufacturer: "Lamborghini",
             era: "supercar",
+            performance: { acceleration: 1.45, topSpeed: 1.42, handling: 1.08 },
             engine: {
               type: "v12",
               layout: "v12",
@@ -21214,8 +21217,11 @@
             );
           },
         );
-        const v = new THREE["GLTFLoader"](F),
-          p = () => {
+        const draco = new THREE["DRACOLoader"]();
+        draco["setDecoderPath"]("vendor/draco/");
+        const v = new THREE["GLTFLoader"](F);
+        v["setDRACOLoader"](draco);
+        const p = () => {
             const mu = mt;
             ((carsLoading = !0x1),
               mu(0x7b1) == $("garage")["style"]["display"]
@@ -21954,6 +21960,15 @@
         ),
           k["add"](L),
           k["add"](B),
+          k["updateMatrixWorld"](!0x0),
+          (F === "Ferrari_458" || F === "Lamborghini_Aventador") &&
+            (() => {
+              const size = new THREE.Box3()
+                .setFromObject(k)
+                .getSize(new THREE.Vector3());
+              const length = Math.max(size.x, size.z);
+              if (length > 0) k["scale"]["setScalar"](4.2 / length);
+            })(),
           carG["add"](k),
           (body = L),
           (lamps = null),
@@ -59780,6 +59795,12 @@
       function phys(F0) {
         const F7s = r5YH,
           F1 = pts[car["idx"]] || {},
+          carPerf =
+            (carSpecifications[selectedCar] || {}).performance || {
+              acceleration: 1,
+              topSpeed: 1,
+              handling: 1,
+            },
           F2 =
             sIdx >= 0xd
               ? kdNew(F1)
@@ -59842,7 +59863,7 @@
           Fl = Math["sin"](car["h"]),
           FC = car["vx"] * FQ + car["vz"] * FR,
           FI = car["vx"] * FT + car["vz"] * Fl;
-        const Ft = 0x2c * F2["top"],
+        const Ft = 0x2c * F2["top"] * carPerf.topSpeed,
           Fu = Math["max"](
             0.7,
             Math[F7s(0x349)](
@@ -59864,7 +59885,10 @@
           : FF &&
             (FC +=
               Math[F7s(0x349)](
-                0xf * F2["acc"] * (0x1 - Math["max"](0x0, FC) / Ft),
+                0xf *
+                  F2["acc"] *
+                  carPerf.acceleration *
+                  (0x1 - Math["max"](0x0, FC) / Ft),
                 F2["tc"],
               ) *
               (0x1 - 0.3 * (car["lt"] || 0x0)) *
@@ -59899,6 +59923,7 @@
               (0.95 - 0.5 * Math[F7s(0x349)](0x1, FP / 0x2a)) *
                 (0x1 + 0.9 * Fh),
               (F2[F7s(0xf8a)] *
+                carPerf.handling *
                 Fu *
                 (0x1 + 0.5 * Fh) *
                 (car[F7s(0xc5c)] ? 0.8925 : 0x1)) /
@@ -59983,7 +60008,9 @@
                   Math["abs"](FI) / Math[F7s(0x232)](0x3, Math["abs"](FC)) -
                     0.45,
                 ),
-            v8 = car["off"] ? 1.05 * F2["off"] : F2["lat"];
+            v8 =
+              (car["off"] ? 1.05 * F2["off"] : F2["lat"]) /
+              carPerf.handling;
           ((FI *= Math["exp"](
             -(FL ? 1.1 : Fw ? v8 * (0x1 - Fh) + v7 * Fh : v8) *
               (0x1 - 0.35 * (car["lt"] || 0x0)) *
