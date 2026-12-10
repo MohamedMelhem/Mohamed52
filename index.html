@@ -21164,6 +21164,7 @@
         const wrapperName = ferrari ? "Ferrari_458" : "Lamborghini_Aventador";
         const wrapper = new THREE.Group();
         wrapper.name = wrapperName;
+        source.updateMatrixWorld(true);
 
         const body = source.clone(true);
         body.name = wrapperName + "_Body";
@@ -21183,7 +21184,7 @@
         const wheels = new THREE.Group();
         wheels.name = wrapperName + "_Wheels";
         if (ferrari) {
-          for (const wheelName of ["wheel_rr", "wheel_rl", "wheel_fr", "wheel_fl"]) {
+          for (const wheelName of ["wheel_fr", "wheel_fl", "wheel_rr", "wheel_rl"]) {
             const wheel = source.getObjectByName(wheelName);
             if (wheel) {
               const wheelGroup = new THREE.Group();
@@ -21193,18 +21194,42 @@
             }
           }
         } else {
-          for (const side of ["RR", "RL", "FR", "FL"]) {
+          const tireMat = new THREE["MeshStandardMaterial"]({
+              color: 0x171719,
+              roughness: 0.82,
+            }),
+            rimMat = new THREE["MeshStandardMaterial"]({
+              color: 0x9a9da2,
+              metalness: 0.65,
+              roughness: 0.32,
+            });
+          for (const side of ["FL", "FR", "RL", "RR"]) {
+            const hub = source.getObjectByName("Obj_WheelHub_" + side);
+            if (!hub) continue;
             const wheelGroup = new THREE.Group();
             wheelGroup.name = "Wheel_" + side;
-            for (const suffix of ["Tyre", "WheelHub", "Rim_T0A", "Rim_T0B"]) {
-              const wheelName =
-                suffix === "Tyre" || suffix === "WheelHub"
-                  ? "Obj_" + suffix + "_" + side
-                  : "Obj_" + suffix + "_" + side;
-              const wheel = source.getObjectByName(wheelName);
-              if (wheel) wheelGroup.add(wheel.clone(true));
+            hub.getWorldPosition(wheelGroup.position);
+            const tire = new THREE["Mesh"](
+              new THREE["CylinderGeometry"](0.38, 0.38, 0.27, 24),
+              tireMat,
+            );
+            tire.rotation.x = Math.PI / 2;
+            wheelGroup.add(tire);
+            const rim = new THREE["Mesh"](
+              new THREE["CylinderGeometry"](0.25, 0.25, 0.285, 20),
+              rimMat,
+            );
+            rim.rotation.x = Math.PI / 2;
+            wheelGroup.add(rim);
+            for (const face of [-1, 1]) {
+              const ring = new THREE["Mesh"](
+                new THREE["TorusGeometry"](0.215, 0.025, 6, 20),
+                rimMat,
+              );
+              ring.position.z = face * 0.14;
+              wheelGroup.add(ring);
             }
-            if (wheelGroup.children.length) wheels.add(wheelGroup);
+            wheels.add(wheelGroup);
           }
         }
 
@@ -21215,7 +21240,8 @@
         const center = box.getCenter(new THREE.Vector3());
         body.position.sub(new THREE.Vector3(center.x, 0, center.z));
         wheels.position.sub(new THREE.Vector3(center.x, 0, center.z));
-        const heading = fileName === "Lamborghini_Aventador.glb" ? Math.PI : 0;
+        const heading =
+          fileName === "Ferrari_458.glb" ? Math.PI : Math.PI / 2;
         body.rotation.set(0, heading, 0);
         wheels.rotation.set(0, heading, 0);
         const length = Math.max(size.x, size.z);
