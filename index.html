@@ -21205,28 +21205,44 @@
             });
           for (const side of ["FL", "FR", "RL", "RR"]) {
             const hub = source.getObjectByName("Obj_WheelHub_" + side);
-            if (!hub) continue;
+            const tireSource = source.getObjectByName("Obj_Tyre_" + side);
+            if (!hub || !tireSource) continue;
             const wheelGroup = new THREE.Group();
             wheelGroup.name = "Wheel_" + side;
-            hub.getWorldPosition(wheelGroup.position);
+            const wheelBounds = new THREE.Box3().setFromObject(tireSource);
+            const wheelCenter = wheelBounds.getCenter(new THREE.Vector3());
+            const wheelSize = wheelBounds.getSize(new THREE.Vector3());
+            const radius = Math.min(wheelSize.x, wheelSize.y) / 2;
+            const width = wheelSize.z;
+            wheelGroup.position.copy(wheelCenter);
             const tire = new THREE["Mesh"](
-              new THREE["CylinderGeometry"](0.38, 0.38, 0.27, 24),
+              new THREE["CylinderGeometry"](radius, radius, width, 24),
               tireMat,
             );
             tire.rotation.x = Math.PI / 2;
             wheelGroup.add(tire);
             const rim = new THREE["Mesh"](
-              new THREE["CylinderGeometry"](0.25, 0.25, 0.285, 20),
+              new THREE["CylinderGeometry"](
+                radius * 0.68,
+                radius * 0.68,
+                width * 0.96,
+                20,
+              ),
               rimMat,
             );
             rim.rotation.x = Math.PI / 2;
             wheelGroup.add(rim);
             for (const face of [-1, 1]) {
               const ring = new THREE["Mesh"](
-                new THREE["TorusGeometry"](0.215, 0.025, 6, 20),
+                new THREE["TorusGeometry"](
+                  radius * 0.58,
+                  radius * 0.07,
+                  6,
+                  20,
+                ),
                 rimMat,
               );
-              ring.position.z = face * 0.14;
+              ring.position.z = face * width * 0.48;
               wheelGroup.add(ring);
             }
             wheels.add(wheelGroup);
