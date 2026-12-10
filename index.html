@@ -21598,7 +21598,7 @@
 
         wrapper.add(body, wheels);
         const heading =
-          fileName === "Ferrari_458.glb" ? Math.PI : Math.PI / 2;
+          fileName === "Lamborghini_Aventador.glb" ? Math.PI / 2 : 0;
         body.rotation.set(0, heading, 0);
         wheels.rotation.set(0, heading, 0);
         wrapper.updateMatrixWorld(true);
@@ -21867,6 +21867,12 @@
               : buildMuleCar(),
           installWheels(),
           !paintMesh && body && body[ma(0xd59)] && (paintMesh = body),
+          (carDims = measureCar()),
+          !RALLY_CAR_IDS.includes(selectedCar) &&
+            !["formula1", "gokart", "tank", "bike", "airplane"].includes(
+              selectedCar,
+            ) &&
+            addRallyKit(carDims),
           (carDims = measureCar()),
           (carHit = measureHitbox()),
           exfBuild(),
@@ -22384,8 +22390,306 @@
           for (const side of [-1, 1]) {
             box(0.05, 0.16, 0.3, side * 0.61, 0.68, 1.42, light);
           }
+        } else if (RALLY_CAR_IDS.includes(id)) {
+          const suv = ["porschemacan", "lamborghiniurus", "fordgalaxy"].includes(id),
+            van = id === "fordgalaxy",
+            longBody = van ? 4.35 : id === "porsche911turbo" ? 3.8 : 4.05,
+            bodyY = suv ? 0.74 : 0.66,
+            bodyH = suv ? 0.58 : 0.44,
+            cabinY = suv ? 1.2 : id === "porsche911turbo" ? 1.0 : 1.08,
+            cabinH = suv ? 0.58 : van ? 0.63 : 0.45,
+            cabinLength = van ? 1.95 : suv ? 1.48 : 1.25,
+            cabinZ = van ? -0.02 : id === "porsche911turbo" ? -0.18 : -0.2,
+            wheelZ = longBody * 0.31,
+            wheelRadius = suv ? 0.43 : 0.39,
+            numberPanel = new THREE["MeshStandardMaterial"]({
+              color: 0xffffff,
+              roughness: 0.7,
+            });
+          paintMesh = box(1.86, bodyH, longBody, 0, bodyY, 0);
+          box(1.78, 0.2, 0.9, 0, bodyY + bodyH * 0.42, longBody * 0.35);
+          box(1.78, 0.2, 0.62, 0, bodyY + bodyH * 0.42, -longBody * 0.39);
+          box(1.54, cabinH, cabinLength, 0, cabinY, cabinZ);
+          box(1.42, 0.055, cabinLength * 0.76, 0, cabinY + cabinH * 0.52, cabinZ, trim);
+          box(1.35, 0.2, 0.035, 0, cabinY, cabinZ + cabinLength * 0.5, glass).rotation.x = -0.28;
+          box(1.3, 0.2, 0.035, 0, cabinY, cabinZ - cabinLength * 0.5, glass).rotation.x = 0.28;
+          for (const side of [-1, 1]) {
+            box(0.035, cabinH * 0.62, cabinLength * 0.7, side * 0.78, cabinY, cabinZ, glass);
+            box(0.08, 0.14, 0.72, side * 0.9, 0.48, 0, trim);
+            for (const z of [-wheelZ, wheelZ]) {
+              box(0.14, 0.48, 0.76, side * 0.94, 0.48, z, trim);
+              wheel(side * 0.96, 0.4, z, wheelRadius, 0.27);
+            }
+            box(0.055, 0.31, 0.045, side * 0.94, 0.82, 0.02, paint);
+            box(0.04, 0.28, 0.42, side * 0.94, 0.83, 0.05, numberPanel);
+            box(0.07, 0.12, 0.18, side * 0.62, 0.78, longBody * 0.5 - 0.02, light);
+            box(0.07, 0.18, 0.15, side * 0.65, 0.78, -longBody * 0.5 + 0.02, tailLight);
+          }
+          box(1.82, 0.16, 0.16, 0, 0.48, longBody * 0.5, trim);
+          box(1.8, 0.14, 0.16, 0, 0.48, -longBody * 0.5, trim);
+          box(1.42, 0.07, 0.1, 0, cabinY + cabinH * 0.55, 1.55, trim);
+          for (const x of [-0.48, -0.16, 0.16, 0.48]) {
+            add(new THREE["CylinderGeometry"](0.095, 0.095, 0.07, 10), metal, x, cabinY + cabinH * 0.55, 1.62);
+          }
+          if (id !== "porsche911turbo" && !van) {
+            box(0.11, 0.25, 0.09, -0.58, cabinY + cabinH * 0.55, -1.56, trim);
+            box(0.11, 0.25, 0.09, 0.58, cabinY + cabinH * 0.55, -1.56, trim);
+            box(1.35, 0.11, 0.23, 0, cabinY + cabinH * 0.72, -1.56, paint);
+          }
+        } else if (id === "bike") {
+          const tube = (from, to, radius, material) => {
+            const start = new THREE["Vector3"](...from),
+              end = new THREE["Vector3"](...to),
+              direction = end.clone().sub(start),
+              mesh = new THREE["Mesh"](
+                new THREE["CylinderGeometry"](radius, radius, direction.length(), 8),
+                material,
+              );
+            mesh.position.copy(start).add(end).multiplyScalar(0.5);
+            mesh.quaternion.setFromUnitVectors(
+              new THREE["Vector3"](0, 1, 0),
+              direction.normalize(),
+            );
+            body.add(mesh);
+          };
+          const bikeWheels = [];
+          for (const z of [-0.76, 0.76]) {
+            const wheel = new THREE["Group"]();
+            wheel.position.set(0, 0.5, z);
+            const rim = new THREE["Mesh"](
+              new THREE["TorusGeometry"](0.46, 0.035, 6, 20),
+              rubber,
+            );
+            rim.rotation.y = Math.PI / 2;
+            wheel.add(rim);
+            for (let spoke = 0; spoke < 6; spoke++) {
+              const spokeMesh = new THREE["Mesh"](
+                new THREE["BoxGeometry"](0.025, 0.84, 0.018),
+                metal,
+              );
+              spokeMesh.rotation.x = (spoke * Math.PI) / 6;
+              wheel.add(spokeMesh);
+            }
+            body.add(wheel);
+            bikeWheels.push(wheel);
+          }
+          carG.userData["bikeWheels"] = bikeWheels;
+          tube([0, 0.5, -0.76], [0, 0.5, 0.76], 0.045, trim);
+          tube([0, 0.5, -0.76], [0, 0.58, -0.08], 0.045, paint);
+          tube([0, 0.5, 0.76], [0, 0.58, -0.08], 0.045, paint);
+          tube([0, 0.58, -0.08], [0, 1.0, -0.36], 0.045, paint);
+          tube([0, 1.0, -0.36], [0, 0.5, -0.76], 0.045, metal);
+          tube([0, 0.58, -0.08], [0, 0.98, 0.62], 0.04, metal);
+          box(0.42, 0.08, 0.18, 0, 1.05, -0.42, trim);
+          box(0.52, 0.045, 0.08, 0, 1.08, 0.74, trim);
+          const pedals = new THREE["Group"](),
+            pedalBar = new THREE["Mesh"](
+              new THREE["BoxGeometry"](0.48, 0.035, 0.06),
+              metal,
+            );
+          pedals.position.set(0, 0.57, -0.08);
+          pedals.add(pedalBar);
+          carG.add(pedals);
+          carG.userData["pedals"] = pedals;
+          const robe = new THREE["MeshStandardMaterial"]({
+              color: 0xf4f0e2,
+              roughness: 0.9,
+            }),
+            skin = new THREE["MeshStandardMaterial"]({
+              color: 0x9a6244,
+              roughness: 0.9,
+            }),
+            scarf = new THREE["MeshStandardMaterial"]({
+              color: 0xc9222a,
+              roughness: 0.9,
+            }),
+            beard = new THREE["MeshStandardMaterial"]({
+              color: 0x38251d,
+              roughness: 1,
+            });
+          const torso = box(0.4, 0.52, 0.32, 0, 1.34, -0.02, robe);
+          torso.rotation.x = -0.32;
+          add(new THREE["SphereGeometry"](0.16, 10, 8), skin, 0, 1.69, 0.18);
+          const headcloth = add(
+            new THREE["SphereGeometry"](0.19, 10, 8),
+            robe,
+            0,
+            1.8,
+            0.16,
+          );
+          headcloth.scale.set(1.05, 0.58, 1);
+          add(
+            new THREE["TorusGeometry"](0.15, 0.018, 5, 14),
+            scarf,
+            0,
+            1.78,
+            0.16,
+          ).rotation.x = Math.PI / 2;
+          const beardMesh = add(
+            new THREE["SphereGeometry"](0.105, 8, 6),
+            beard,
+            0,
+            1.59,
+            0.29,
+          );
+          beardMesh.scale.set(0.9, 0.85, 0.55);
+          for (const side of [-1, 1]) {
+            tube(
+              [side * 0.16, 1.5, 0.02],
+              [side * 0.2, 1.3, 0.43],
+              0.065,
+              robe,
+            );
+            tube(
+              [side * 0.2, 1.3, 0.43],
+              [side * 0.2, 1.08, 0.72],
+              0.06,
+              robe,
+            );
+            add(
+              new THREE["SphereGeometry"](0.055, 8, 6),
+              skin,
+              side * 0.2,
+              1.08,
+              0.72,
+            );
+            tube(
+              [side * 0.12, 1.12, -0.18],
+              [side * 0.22, 0.83, 0.2],
+              0.085,
+              robe,
+            );
+            tube(
+              [side * 0.22, 0.83, 0.2],
+              [side * 0.2, 0.58, -0.08],
+              0.075,
+              robe,
+            );
+          }
+        } else if (id === "airplane") {
+          const wing = box(6.6, 0.12, 1.05, 0, 0.66, 0, paint);
+          wing.rotation.z = 0.015;
+          add(
+            new THREE["CylinderGeometry"](0.22, 0.25, 3.55, 12).rotateX(Math.PI / 2),
+            paint,
+            0,
+            0.67,
+            -0.05,
+          );
+          add(
+            new THREE["ConeGeometry"](0.24, 0.8, 12).rotateX(Math.PI / 2),
+            paint,
+            0,
+            0.67,
+            2.12,
+          );
+          add(
+            new THREE["SphereGeometry"](0.31, 12, 8),
+            glass,
+            0,
+            0.91,
+            0.35,
+          ).scale.set(0.78, 0.5, 1.35);
+          box(1.6, 0.1, 0.62, 0, 0.84, -1.63, paint);
+          box(0.13, 0.72, 0.64, 0, 1.13, -1.62, paint);
+          add(new THREE["CylinderGeometry"](0.23, 0.23, 0.22, 12).rotateX(Math.PI / 2), trim, 0, 0.67, 1.91);
+          for (const side of [-1, 1]) {
+            box(0.07, 0.055, 0.5, side * 2.8, 0.73, 0.02, metal);
+            add(new THREE["SphereGeometry"](0.09, 8, 6), light, side * 3.15, 0.68, 0.02);
+            box(0.09, 0.34, 0.06, side * 0.48, 0.32, 0.35, trim);
+            const wheel = new THREE["Mesh"](
+              new THREE["CylinderGeometry"](0.12, 0.12, 0.1, 12),
+              rubber,
+            );
+            wheel.rotation.z = Math.PI / 2;
+            wheel.position.set(side * 0.48, 0.16, 0.35);
+            carG.add(wheel);
+          }
+          const propeller = new THREE["Group"]();
+          propeller.position.set(0, 0.67, 2.5);
+          const blade = new THREE["Mesh"](
+            new THREE["BoxGeometry"](0.12, 1.15, 0.08),
+            metal,
+          );
+          propeller.add(blade, blade.clone());
+          propeller.children[1].rotation.z = Math.PI / 2;
+          carG.add(propeller);
+          carG.userData["propeller"] = propeller;
+          paintMesh = body.children[0];
         }
         scene.add(carG);
+      }
+      let rallyNumberMaterial = null;
+      function addRallyKit(dims) {
+        if (!rallyNumberMaterial) {
+          const canvas = document.createElement("canvas");
+          canvas.width = 128;
+          canvas.height = 80;
+          const context = canvas.getContext("2d");
+          if (!context) throw new Error("Could not draw rally number");
+          context.fillStyle = "#f4f0e5";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.fillStyle = "#c7192d";
+          context.fillRect(0, 0, 32, canvas.height);
+          context.fillStyle = "#17191d";
+          context.font = "bold 58px sans-serif";
+          context.textAlign = "center";
+          context.textBaseline = "middle";
+          context.fillText("52", 80, 42);
+          rallyNumberMaterial = new THREE["MeshBasicMaterial"]({
+            map: new THREE["CanvasTexture"](canvas),
+            side: THREE["DoubleSide"],
+          });
+        }
+        const trim = new THREE["MeshStandardMaterial"]({
+            color: 0x181a1d,
+            roughness: 0.65,
+          }),
+          light = new THREE["MeshStandardMaterial"]({
+            color: 0xfff0c9,
+            emissive: 0x55421c,
+          }),
+          halfWidth = Math.max(0.72, Math.min(1.08, Math.abs(dims.x1) * 0.84)),
+          roofY = dims.y1 + 0.08,
+          frontZ = dims.zf - 0.42,
+          roofBar = new THREE["Mesh"](
+            new THREE["BoxGeometry"](1.35, 0.07, 0.16),
+            trim,
+          ),
+          scoop = new THREE["Mesh"](
+            new THREE["BoxGeometry"](0.32, 0.16, 0.34),
+            trim,
+          );
+        roofBar.position.set(0, roofY, frontZ);
+        scoop.position.set(0, roofY + 0.12, -0.3);
+        carG.add(roofBar, scoop);
+        for (const x of [-0.5, -0.25, 0, 0.25, 0.5]) {
+          const lamp = new THREE["Mesh"](
+            new THREE["SphereGeometry"](0.095, 8, 6),
+            light,
+          );
+          lamp.position.set(x, roofY + 0.04, frontZ + 0.04);
+          carG.add(lamp);
+        }
+        for (const side of [-1, 1]) {
+          const decal = new THREE["Mesh"](
+            new THREE["PlaneGeometry"](0.42, 0.27),
+            rallyNumberMaterial,
+          );
+          decal.rotation.y = side * Math.PI / 2;
+          decal.position.set(side * (halfWidth + 0.015), 0.82, 0.05);
+          carG.add(decal);
+          const flap = new THREE["Mesh"](
+            new THREE["BoxGeometry"](0.06, 0.25, 0.06),
+            trim,
+          );
+          flap.position.set(
+            side * halfWidth,
+            0.32,
+            Math.min(dims.z0 + 0.28, -1.2),
+          );
+          carG.add(flap);
+        }
       }
       let carDims = {
         x0: -0.95,
@@ -24228,15 +24532,32 @@
         "bmwm4",
         "gokart",
         "tank",
+        "porsche911turbo",
+        "porschemacan",
+        "lamborghiniurus",
+        "fordgalaxy",
+        "skodafabia",
+        "citroenc3",
+        "toyotagryaris",
+        "fordpumarally",
+        "hyundaii20n",
+        "renaultclio",
+        "bike",
+        "airplane",
         "mule",
       ];
       CARS["sort"](
         (F, v) =>
           GARAGE_ORDER["indexOf"](F["id"]) - GARAGE_ORDER[r5YH(0x512)](v["id"]),
       );
-      const GCARS = CARS["filter"](
-          (F) => r5YH(0x7b8) != F["id"] && !HIDDEN_CARS["includes"](F["id"]),
-        ),
+      const seenGarageModels = new Set(),
+        GCARS = CARS["filter"]((F) => {
+          if (r5YH(0x7b8) == F["id"] || HIDDEN_CARS["includes"](F["id"]))
+            return !0x1;
+          if (F["node"] && seenGarageModels.has(F["node"])) return !0x1;
+          F["node"] && seenGarageModels.add(F["node"]);
+          return !0x0;
+        }),
         NEW_CARS = [
           r5YH(0x932),
           "fiddle",
@@ -24246,8 +24567,27 @@
           "bmwm4",
           "gokart",
           "tank",
+          "porsche911turbo",
+          "porschemacan",
+          "lamborghiniurus",
+          "fordgalaxy",
+          "skodafabia",
+          "citroenc3",
+          "toyotagryaris",
+          "fordpumarally",
+          "hyundaii20n",
+          "renaultclio",
+          "bike",
+          "airplane",
         ],
         thumbs = {};
+      if (!GCARS.some((F) => F["id"] === selectedCar)) {
+        const duplicate = CARS.find((F) => F["id"] === selectedCar);
+        const replacement = GCARS.find(
+          (F) => duplicate && F["node"] === duplicate["node"],
+        );
+        selectedCar = replacement ? replacement["id"] : GCARS[0]["id"];
+      }
       let garageBuiltFor = "",
         revDeb = 0x0;
       function thumbGroup(F) {
@@ -24262,7 +24602,8 @@
           };
           wheels["length"] = 0x0;
           if (F["id"] === "formula1") buildFormula1Car();
-          else if (["bmwm4", "gokart", "tank"].includes(F["id"]))
+          else if (F["id"] === "a2") buildAudiA2Car(F["color"]);
+          else if (CUSTOM_CAR_IDS.includes(F["id"]))
             buildCustomCar(F["id"], F["color"]);
           else buildMuleCar();
           const B = carG;
@@ -24282,9 +24623,16 @@
         if (!gltfScene) return null;
         const v = gltfScene[bn(0x3fc)](F["node"]);
         if (!v || v[bn(0x407)][bn(0xd48)] < 0x2) return null;
-        const p = new THREE["Group"]();
-        (p["scale"]["setScalar"](0.01),
-          p[bn(0x22f)](...carParts(v)["map"]((h) => h[bn(0x5d4)](!0x0))));
+        const p = new THREE["Group"](),
+          [body, wheels] = carParts(v).map((part) => part.clone(true));
+        colorCarMaterials(body, F["id"]);
+        p["scale"]["setScalar"](
+          F["node"] === "Ferrari_458" ||
+            F["node"] === "Lamborghini_Aventador"
+            ? 1
+            : 0.01,
+        );
+        p.add(body, wheels);
         const q = new THREE[bn(0x952)]();
         return (q["add"](p), q);
       }
@@ -25367,7 +25715,12 @@
             (q ? "\x20" + q : "") +
             be(0x1ef) +
             p["maxRPM"] +
-            "\x20rpm";
+            "\x20rpm" +
+            (v["id"] === "airplane"
+              ? " • W/S speed • A/D turn • Q/E pitch"
+              : v["id"] === "bike"
+                ? " • very slow • Arabic rider"
+                : "");
         }
         {
           const L = !0x0,
@@ -60972,7 +61325,64 @@
             (car[F7E(0xe1c)] > PH["rightT"] || car["tipA"] > 0x8) &&
               ph2Right(B, X)));
       }
+      function planePhys(F0) {
+        const controls = drvKeys(),
+          throttle = controls["KeyW"] || controls["ArrowUp"],
+          brake = controls["KeyS"] || controls["ArrowDown"],
+          turn =
+            (controls["KeyD"] || controls["ArrowRight"] ? 1 : 0) -
+            (controls["KeyA"] || controls["ArrowLeft"] ? 1 : 0),
+          pitchInput = (keys["KeyQ"] ? 1 : 0) - (keys["KeyE"] ? 1 : 0);
+        car["planeSpeed"] = Math.max(
+          0,
+          Math.min(
+            64,
+            (car["planeSpeed"] || 0) +
+              (throttle ? 18 : brake ? -30 : -0.8) * F0,
+          ),
+        );
+        car["h"] = wrapA(
+          car["h"] - turn * (0.55 + car["planeSpeed"] * 0.008) * F0,
+        );
+        car["planePitch"] = Math.max(
+          -0.62,
+          Math.min(
+            0.62,
+            (car["planePitch"] || 0) +
+              pitchInput * 0.72 * F0 -
+              (pitchInput ? 0 : (car["planePitch"] || 0) * 0.18 * F0),
+          ),
+        );
+        car["planeRoll"] +=
+          (-turn * 0.42 - car["planeRoll"]) * Math.min(1, 4 * F0);
+        const forward = car["planeSpeed"] * Math.cos(car["planePitch"]);
+        car["vx"] = Math.sin(car["h"]) * forward;
+        car["vz"] = Math.cos(car["h"]) * forward;
+        car["vy"] = Math.sin(car["planePitch"]) * car["planeSpeed"];
+        car["x"] += car["vx"] * F0;
+        car["z"] += car["vz"] * F0;
+        const floor = groundAt(car["x"], car["z"]) + 2.5;
+        car["y"] = Math.max(
+          floor,
+          Math.min(120, car["y"] + car["vy"] * F0),
+        );
+        car["air"] = 1;
+        car["vf"] = forward;
+        car["sv"] = turn;
+        car["inT"] = throttle ? 1 : 0;
+        car["inB"] = brake ? 1 : 0;
+        car["bl"] = 0;
+        car["pA"] = car["planePitch"];
+        car["rA"] = car["planeRoll"];
+        car["pr"] = car["planePitch"];
+        car["rl"] = car["planeRoll"];
+        thrNow = throttle ? 1 : 0;
+      }
       function phys(F0) {
+        if (selectedCar === "airplane") {
+          if (state === "race") planePhys(F0);
+          return;
+        }
         const F7s = r5YH,
           F1 = pts[car["idx"]] || {},
           carPerf =
@@ -61750,6 +62160,22 @@
       const _sinkV = new THREE[r5YH(0xf3f)]();
       function place(F) {
         const F7o = r5YH;
+        if (selectedCar === "airplane") {
+          carG["position"]["set"](car["x"], car["y"], car["z"]);
+          carG["rotation"]["set"](
+            -(car["planePitch"] || 0),
+            car["h"],
+            car["planeRoll"] || 0,
+            "YXZ",
+          );
+          body["position"]["set"](0, 0, 0);
+          body["rotation"]["set"](0, 0, 0);
+          if (carG["userData"]["propeller"]) {
+            carG["userData"]["propeller"]["rotation"]["z"] +=
+              (car["vf"] || 0) * F * 0.22;
+          }
+          return;
+        }
         (carG[F7o(0x3a5)]["set"](
           car["x"],
           car["y"] +
@@ -62034,6 +62460,17 @@
         for (const Fc of wheels)
           ((Fc["m"]["rotation"]["x"] += (car["vf"] / 0.38) * F),
             Fc["f"] && (Fc["g"][F7o(0xa15)]["y"] = 0.45 * -car["sv"]));
+        if (selectedCar === "bike" && carG["userData"]["pedals"]) {
+          carG["userData"]["pedals"]["rotation"]["z"] +=
+            (car["vf"] || 0) * F * 1.5;
+          const bikeWheels = carG["userData"]["bikeWheels"] || [];
+          for (const wheel of bikeWheels) {
+            wheel["rotation"]["x"] += ((car["vf"] || 0) * F) / 0.46;
+          }
+          if (bikeWheels[1]) {
+            bikeWheels[1]["rotation"]["y"] = 0.25 * (car["sv"] || 0);
+          }
+        }
       }
       const START = 0xe,
         OFF_EDGE = 0xf;
@@ -62083,6 +62520,15 @@
           (car["wg"] = null),
           (car["vzc"] = car[F7N(0xe4a)] = car["yk"] = car["scr"] = 0x0),
           (car["ws"] = car["we"] = car["ww"] = null),
+          selectedCar === "airplane" &&
+            ((car["y"] = F["y"] + 8),
+            (car["planeSpeed"] = 24),
+            (car["planePitch"] = 0),
+            (car["planeRoll"] = 0),
+            (car["air"] = 1),
+            (car["vf"] = 24),
+            (car["vx"] = Math.sin(car["h"]) * 24),
+            (car["vz"] = Math.cos(car["h"]) * 24)),
           scrG && scrapeSet(0x0, 0x0),
           (cy = car["y"]),
           (ch = car["h"]),
@@ -73569,6 +74015,10 @@
       }
       function garageCrew() {
         const Fvc = r5YH;
+        if (selectedCar === "bike") {
+          if (GCREW["F"]) GCREW["F"]["G"]["visible"] = !0x1;
+          return;
+        }
         if ($("garage")["style"]["display"] !== "flex" && state !== "title") {
           if (GCREW["F"]) GCREW["F"]["G"]["visible"] = !0x1;
           return;
