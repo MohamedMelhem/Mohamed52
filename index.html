@@ -21028,6 +21028,42 @@
               aspiration: r5YH(0xe04),
             },
           },
+          ferrari458: {
+            name: "Ferrari 458 Italia",
+            node: "Ferrari_458",
+            year: 2009,
+            manufacturer: "Ferrari",
+            era: "supercar",
+            engine: {
+              type: "v8",
+              layout: "v8",
+              cylinders: 8,
+              displacement: 4.5,
+              maxRPM: 9000,
+              idleRPM: 900,
+              turbo: false,
+              turboSize: "none",
+              aspiration: "naturally_aspirated",
+            },
+          },
+          lamborghiniaventador: {
+            name: "Lamborghini Aventador",
+            node: "Lamborghini_Aventador",
+            year: 2011,
+            manufacturer: "Lamborghini",
+            era: "supercar",
+            engine: {
+              type: "v12",
+              layout: "v12",
+              cylinders: 12,
+              displacement: 6.5,
+              maxRPM: 8700,
+              idleRPM: 850,
+              turbo: false,
+              turboSize: "none",
+              aspiration: "naturally_aspirated",
+            },
+          },
           mule: {
             name: r5YH(0x396),
             year: 0x7ea,
@@ -21106,11 +21142,57 @@
         "ARC_Rally_Cars.gltf",
         "ARC_Wheels.gltf",
         "ARC_Mini.gltf",
+        "Ferrari_458.glb",
+        "Lamborghini_Aventador.glb",
       ];
       let carBust = 0x0;
       const carFilesOK = new Set(),
         carPackDone = () =>
           EXTRA_CAR_FILES["every"]((F) => carFilesOK[r5YH(0x882)](F));
+      function makeExternalCarWrapper(source, fileName) {
+        const ferrari = fileName === "Ferrari_458.glb";
+        const wrapperName = ferrari ? "Ferrari_458" : "Lamborghini_Aventador";
+        const wrapper = new THREE.Group();
+        wrapper.name = wrapperName;
+
+        const body = source.clone(true);
+        body.name = wrapperName + "_Body";
+        const removed = [];
+        body.traverse((node) => {
+          if (!node.name) return;
+          if (ferrari
+            ? /^wheel_(rr|rl|fr|fl)$/i.test(node.name)
+            : /^(Obj_(Tyre|WheelHub|Rim)|.*Shadow.*)/i.test(node.name)) {
+            removed.push(node);
+          }
+        });
+        for (const node of removed) {
+          if (node.parent) node.parent.remove(node);
+        }
+
+        const wheels = new THREE.Group();
+        wheels.name = wrapperName + "_Wheels";
+        const wheelNames = ferrari
+          ? ["wheel_rr", "wheel_rl", "wheel_fr", "wheel_fl"]
+          : ["Obj_Tyre_RR", "Obj_Tyre_RL", "Obj_Tyre_FR", "Obj_Tyre_FL"];
+        for (const wheelName of wheelNames) {
+          const wheel = source.getObjectByName(wheelName);
+          if (wheel) wheels.add(wheel.clone(true));
+        }
+
+        wrapper.add(body, wheels);
+        wrapper.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(wrapper);
+        const size = box.getSize(new THREE.Vector3());
+        const length = Math.max(size.x, size.z);
+        if (length > 0) {
+          const scale = 4.2 / length;
+          body.scale.setScalar(scale);
+          wheels.scale.setScalar(scale);
+        }
+        wrapper.updateMatrixWorld(true);
+        return wrapper;
+      }
       function loadCarPack() {
         const mt = r5YH;
         if (carPackDone() || carsLoading) return;
@@ -21178,10 +21260,14 @@
                 h,
                 (w) => {
                   const mP = ms;
-                  (gltfScene || (gltfScene = new THREE["Group"]()),
-                    gltfScene["add"](w[mP(0xde2)]),
-                    carFilesOK["add"](h),
-                    --k || p());
+                  gltfScene || (gltfScene = new THREE["Group"]());
+                  if (h === "Ferrari_458.glb" || h === "Lamborghini_Aventador.glb") {
+                    gltfScene.add(makeExternalCarWrapper(w[mP(0xde2)], h));
+                  } else {
+                    gltfScene.add(w[mP(0xde2)]);
+                  }
+                  carFilesOK["add"](h);
+                  --k || p();
                 },
                 () => {
                   --k || p();
@@ -21863,7 +21949,9 @@
           L = p["clone"](!0x0),
           B = q[mW(0x5d4)](!0x0),
           k = new THREE["Group"]();
-        (k["scale"][mW(0x439)](0.01),
+        (k["scale"][mW(0x439)](
+          F === "Ferrari_458" || F === "Lamborghini_Aventador" ? 1 : 0.01,
+        ),
           k["add"](L),
           k["add"](B),
           carG["add"](k),
@@ -22967,7 +23055,7 @@
       const GCARS = CARS["filter"](
           (F) => r5YH(0x7b8) != F["id"] && !HIDDEN_CARS["includes"](F["id"]),
         ),
-        NEW_CARS = [r5YH(0x932), "fiddle"],
+        NEW_CARS = [r5YH(0x932), "fiddle", "ferrari458", "lamborghiniaventador"],
         thumbs = {};
       let garageBuiltFor = "",
         revDeb = 0x0;
