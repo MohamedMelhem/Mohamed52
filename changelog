@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RALLY52 changelog: what&rsquo;s new in each update</title>
+<meta name="description" content="Every RALLY52 update in one place: new stages and events, gameplay changes, fixes and website improvements, newest first.">
+<link rel="canonical" href="https://rally52.com/changelog">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0e1014">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RALLY52"><meta property="og:title" content="RALLY52 changelog: what&rsquo;s new in each update"><meta property="og:description" content="Every RALLY52 update in one place: new stages and events, gameplay changes, fixes and website improvements, newest first."><meta property="og:url" content="https://rally52.com/changelog"><meta property="og:image" content="https://rally52.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://rally52.com/og.png">
+<link rel="icon" type="image/png" href="/icons/favicon-64.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@500;600;700&family=Chakra+Petch:wght@700&family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>.pre [data-nov],html:not(.pre) [data-pre]{display:none!important}</style><script>/* the 1 Nov 2026 update shows from that UTC day */if(Date.now()<Date.UTC(2026,10,1))document.documentElement.classList.add('pre')</script>
+
+<meta name="google-adsense-account" content="">
+
+<style>
+/* changelog: one panel per update, in the game's menu style; the version in Chakra Petch, sections as square tabs */
+.cl{display:grid;gap:16px;max-width:860px}
+.upd{background:var(--s1);border:1px solid var(--edge);border-radius:var(--r);padding:0 24px 10px;overflow:hidden}
+.upd header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 16px;margin:0 -24px 18px;padding:18px 24px 16px;background:var(--s2);border-bottom:1px solid var(--edge);position:relative}
+.upd:first-child header::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--red)}
+.upd header h2{margin:0;font-size:clamp(24px,3vw,32px);grid-column:1/-1}
+.ver{justify-self:start;font:700 14px/1 var(--disp);letter-spacing:.02em;background:var(--s4);color:var(--ink);border-radius:2px;padding:6px 8px}
+.upd:first-child .ver{background:var(--redB);color:#fff}
+.upd time{grid-column:2;grid-row:2;color:var(--mute);font:600 14px var(--ui)}
+.upd>header .ver{grid-row:2}
+.upd h3{margin:26px 0 8px;padding-top:18px;border-top:1px solid var(--edge);color:var(--ink);font-size:21px;scroll-margin-top:90px}
+.upd nav+h3,.upd header+h3{border-top:0;padding-top:0}
+.upd p{color:var(--body)}
+.upd ul{margin:0 0 16px;padding-left:0;list-style:none;display:grid;gap:8px}
+.upd ul:not(.toc) li{position:relative;padding-left:20px;max-width:70ch;color:var(--body)}
+.upd ul:not(.toc) li::before{content:'';position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--red)}
+.upd li b{color:var(--ink)}
+.upd .toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0}.upd .toc li{max-width:none}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--edge);border-radius:var(--r-sm);background:var(--s2);font:700 13px var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:background-color 80ms}
+.toc a:hover{background:var(--s4);border-color:var(--edge2);color:var(--ink)}
+@media(max-width:640px){.upd{padding:0 16px 6px}.upd header{margin:0 -16px 16px;padding:16px}}
+</style>
+<script src="anl-pages.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/home" aria-label="RALLY52 home">RALLY<b>52</b></a><nav class="main" aria-label="Main"><a href="/home">Home</a><a href="/how-to-play">How to play</a><a href="/stages">Stages</a><a href="/cars">Cars</a><a href="/driving-guide">Guide</a><a href="/support">Support</a><a href="/about">About</a></nav><a class="cta top" href="/">Race now</a></div></header>
+<main id="main">
+<div class="hero"><span class="tag">Changelog</span><h1>What&rsquo;s <em>new</em></h1>
+<p class="lead">Every update to RALLY52, newest first: new stages and events, gameplay changes, fixes and website improvements.</p>
+<div class="row"><a class="cta" href="/">Race now</a><a class="cta ghost" href="/support">Report a bug</a></div></div>
+
+<section><div class="cl">
+<article class="upd" aria-labelledby="v0945" data-nov>
+<header><h2 id="v0945">Patch 0.9.4.5: the cockpit camera, two new cars and New Zealand</h2><span class="ver">v0.9.4.5</span><time datetime="2026-11-27">27 November 2026</time></header>
+<nav aria-label="Sections of patch 0.9.4.5"><ul class="toc"><li><a href="#p0945-cockpit">Cockpit camera</a></li><li><a href="#p0945-cars">Two new cars</a></li><li><a href="#p0945-nz">New Zealand</a></li><li><a href="#p0945-wide">Wider roads</a></li><li><a href="#p0945-interior">Interior and driver kit</a></li><li><a href="#p0945-scenery">Kinder scenery</a></li><li><a href="#p0945-fixes">Also new</a></li></ul></nav>
+<h3 id="p0945-cockpit">Cockpit camera</h3>
+<ul>
+<li><b>In the driver&rsquo;s seat:</b> press C until it says Cockpit. Every car has its own cabin, dressed for its decade.</li>
+<li><b>It all moves:</b> wheel, hands, gear lever, handbrake, dials and shift lights.</li>
+<li><b>Real glass:</b> reflections, a sunstrip, and wipers that clear rain and snow.</li>
+<li><b>Delta on the dash</b>, in green or red.</li>
+<li><b>Look around</b> with the mouse or right stick; seat and head settings are in Settings &gt; Gameplay.</li>
+<li><b>Cockpit sound:</b> a muffled engine, gearbox whine and road roar.</li>
+<li><b>Your co-driver</b> rides along, with hand signals for good runs, bad runs and photographers in the road.</li>
+</ul>
+<h3 id="p0945-cars">Two new cars</h3>
+<ul>
+<li><b>Morrice Minnie Cooper S</b> (Rally Pass): tiny, right-hand drive, 1964.</li>
+<li><b>Lunchia Fulvio HF</b> (free): the 1972 Monte winner. Unlocks after 125 different stages; ones you&rsquo;ve already done count.</li>
+</ul>
+<h3 id="p0945-nz">New Zealand</h3>
+<ul>
+<li><b>A new country:</b> fast gravel along the coast, clifftops, beaches and some very judgemental gulls.</li>
+</ul>
+<h3 id="p0945-wide">Wider roads</h3>
+<ul>
+<li><b>More room everywhere:</b> the narrowest roads are up to a quarter wider (Japan, Monte Carlo and Poland the most), the wide ones a little, and Germany&rsquo;s concrete stays as it is. Every country still has its own feel.</li>
+<li><b>Portugal&rsquo;s ravines:</b> no more invisible walls. The rocks are what you hit.</li>
+<li><b>Portugal&rsquo;s forests:</b> fewer trees, so you can see further through the bends.</li>
+<li>Stages you&rsquo;ve already raced are unchanged.</li>
+</ul>
+<h3 id="p0945-interior">Interior and driver kit</h3>
+<ul>
+<li><b>New Interior tab</b> in Customise (Rally Pass): steering wheels, gear knobs, overalls, helmets, gloves and cabin colours.</li>
+<li><b>Your driver</b> leans on your car in the garage and on your profile.</li>
+</ul>
+<h3 id="p0945-scenery">Kinder scenery</h3>
+<ul>
+<li><b>Glancing blows:</b> clip a tree, rock or hut and you glance off instead of stopping dead.</li>
+<li><b>No invisible posts:</b> thin posts and poles no longer stop the car.</li>
+<li><b>Clearer corners:</b> more room on the inside of tight bends. Stages you&rsquo;ve already raced are unchanged.</li>
+</ul>
+<h3 id="p0945-fixes">Also new</h3>
+<ul>
+<li><b>HUD:</b> choose its size and where the speedometer goes.</li>
+<li><b>Tyre marks and dust</b> match the ground they&rsquo;re on.</li>
+</ul>
+</article>
+<article class="upd" aria-labelledby="v0942" data-nov>
+<header><h2 id="v0942">Patch 0.9.4.2: driver profiles, badges and exhaust flames</h2><span class="ver">v0.9.4.2</span><time datetime="2026-11-17">17 November 2026</time></header>
+<ul>
+<li><b>Driver profiles:</b> rebuilt, with a stats strip, a medal cabinet, and your 5 most recent and 5 best finishes on tabs.</li>
+<li><b>Edit profile:</b> your bio, racing name and name effect now live behind an Edit profile button, so your own profile leads with your stats. Rally Pass options show there too, greyed out until you have it.</li>
+<li><b>Show a badge:</b> pick a badge you&rsquo;ve earned (a stage win, second, third or Halloween 2026) to sit first in your medal cabinet and next to your name on the leaderboards. Tap a badge by anyone&rsquo;s name to see what it is.</li>
+<li><b>Exhaust flames:</b> pops, bangs and anti-lag now spit fire from every tailpipe, side exits included.</li>
+<li><b>Leaderboards:</b> past stages open on All attempts, cars sit closer to names, and team standings are back in each team&rsquo;s colours.</li>
+<li><b>Menus:</b> flatter settings, and fewer explanations you didn&rsquo;t need.</li>
+<li><b>Fixes:</b> stages from before 17 October keep the walls and scenery they were raced with, and the race button&rsquo;s label is centred.</li>
+</ul>
+</article>
+<article class="upd" aria-labelledby="v0941" data-nov>
+<header><h2 id="v0941">Patch 0.9.4.1: sharing, settings and your own controls</h2><span class="ver">v0.9.4.1</span><time datetime="2026-11-17">17 November 2026</time></header>
+<ul>
+<li><b>Share menu:</b> copy or send your result, or make a short video of your run. Links are shorter too.</li>
+<li><b>Settings rebuilt:</b> six tabs, with sliders and switches.</li>
+<li><b>Audio mixing:</b> separate volumes for engine, road, impacts, crowd, co-driver, music and menus.</li>
+<li><b>Custom controls:</b> set your own keys and buttons on keyboard and controller.</li>
+<li><b>Co-driver:</b> choose when he calls each note (early, average or late) and how fast he talks.</li>
+<li><b>Restart key:</b> hold, tap or off.</li>
+<li><b>Ghost:</b> fade the ghost car and its name tag separately.</li>
+<li><b>Website:</b> the site&rsquo;s styling now matches the in-game menus.</li>
+<li><b>Fixes:</b> the co-driver no longer goes silent after a restart, and team colours no longer sit behind the other colours when painting.</li>
+</ul>
+</article>
+<article class="upd" aria-labelledby="v094" data-nov>
+<header><h2 id="v094">Update 0.9.4: Estonia, co-driver voice and controller support</h2><span class="ver">v0.9.4</span><time datetime="2026-11-17">17 November 2026</time></header>
+<nav aria-label="Sections of update 0.9.4"><ul class="toc"><li><a href="#p094-estonia">Estonia</a></li><li><a href="#p094-events">Roadside events</a></li><li><a href="#p094-codriver">Co-driver voice</a></li><li><a href="#p094-notes">New pacenotes</a></li><li><a href="#p094-pad">Gamepad support</a></li><li><a href="#p094-fov">Field of view</a></li><li><a href="#p094-hold">Hold R to restart</a></li><li><a href="#p094-menus">New menus</a></li><li><a href="#p094-analysis">Analysis</a></li><li><a href="#p094-fixes">Changes &amp; fixes</a></li></ul></nav>
+<h3 id="p094-estonia">Estonia</h3>
+<p>Gravel crests, hedgerow lanes, pine forest, a sneaky stretch of tarmac and a rallycross to finish. It&rsquo;s on today, then joins the rotation like everyone else. The hills come from real elevation data, so if you take off, take it up with Estonia.</p>
+<h3 id="p094-events">Roadside events</h3>
+<p>Rallying happens on public roads, and the public have finally noticed. About one stage in seven now has something on it: photographers who stand in the road and leave it late, a broken-down rally car with its crew waving you down, sheep, cows, moose or macaques, a tractor that will pull over eventually, rocks, a fallen tree or some tumbleweed.</p>
+<p>Everyone meets the same thing in the same place, so you can&rsquo;t blame the cow on luck. There&rsquo;s always room to get past. Today&rsquo;s Estonia stage has two, because it&rsquo;s launch day.</p>
+<h3 id="p094-codriver">Co-driver voice</h3>
+<p>You now have a co-driver who reads every note out loud, with distances, cautions and a heads-up on what&rsquo;s round the corner. He tells you to attack when you&rsquo;re behind, to be patient when you&rsquo;re ahead, and exactly what he thinks when you hit something hard. Volume is in Settings &gt; Audio, including Off, for when it gets personal.</p>
+<h3 id="p094-notes">New pacenotes</h3>
+<p>Cleaner cards, every note within 180&nbsp;m on screen at once, and crests that are actually jumps are now called jumps. How to play has a new guide to every symbol, for anyone who&rsquo;s been nodding along.</p>
+<h3 id="p094-pad">Gamepad support</h3>
+<p>Plug in an Xbox or standard controller and drive with proper analogue steering and throttle. Menus, replays and the pause screen all work on the pad, so your keyboard can go back to its day job.</p>
+<h3 id="p094-fov">Field of view slider</h3>
+<p>It&rsquo;s in Settings &gt; Video and runs from 50 to 90. Widen it to see more of the road, or narrow it to feel much faster than your time suggests.</p>
+<h3 id="p094-hold">Hold R to restart</h3>
+<p>Tapping R used to restart at once and use up an attempt, which was bad news for anyone whose finger strays from WASD. Now you hold it while a ring fills, and Restart and Quit ask before they spend an attempt. On a controller, hold Y or View.</p>
+<h3 id="p094-menus">New menus</h3>
+<p>The menus have been rebuilt from scratch: flatter, faster and easier to read, with one big Play button for people who just want to drive. There&rsquo;s also a new speedo with a rev counter, a sector chart at the end of every stage showing exactly where it went wrong, a leaderboard that goes to 5,000 places, and profile stats for everyone, so you can finally see how your rival does it.</p>
+<h3 id="p094-analysis">Analysis</h3>
+<p>With Rally Pass, your run is broken down against the fastest driver&rsquo;s ghost: where you lost time, the three corners that cost you most, both lines on a map, and what to do differently. Free players get their sector times and a tasteful, blurry preview of the rest.</p>
+<h3 id="p094-fixes">Changes &amp; fixes</h3>
+<p><b>Engine sound:</b> every car now revs to its real-world limit, sounds properly angry near it, and pops and bangs when you lift. The neighbours have been notified.</p>
+<p><b>In the air:</b> brake drops the nose, throttle keeps the car on its flight path, and neither costs you speed any more. Landing with the car matching the slope saves time; landing nose-first costs it, as physics intended. This starts with today&rsquo;s stage.</p>
+<p><b>Wider roads:</b> the narrow roads are wider from today&rsquo;s stage, so there&rsquo;s room to commit instead of just room to regret. Finland, Germany and the USA were roomy enough already, so they stay as they were. Earlier stages keep their roads, so their times and ghosts still match.</p>
+<p><b>Faster loading:</b> the menu appears up to four times faster, stages load in half the time, and the freezes on first load are gone.</p>
+<p><b>Rally Pass:</b> now in Spanish, Italian, German and Portuguese, with local prices in more countries. Some free players are offered a 3-day trial with no card needed.</p>
+<p><b>Fixed:</b> a black screen at start-up on some iPads; the far road turning see-through in fog; invisible walls by Portugal&rsquo;s mossy rocks; Sweden&rsquo;s snowbanks letting you drive through them from the field side; buildings in Germany and Poland that had wandered onto the road; the Glitch and Sparkle name effects.</p>
+<p><b>Scanlines:</b> off by default. Your CRT nostalgia is still in Settings.</p>
+<p><b>Guest runs:</b> these now reach the leaderboard only when claimed with a brand-new account. You know who you are.</p>
+</article>
+
+<article class="upd" aria-labelledby="v0935" data-nov>
+<header><h2 id="v0935">Patch 0.9.3.5: bigger hills in Finland, wider streets in Italy and Germany</h2><span class="ver">v0.9.3.5</span><time datetime="2026-11-09">6&ndash;9 November 2026</time></header>
+<nav aria-label="Sections of patch 0.9.3.5"><ul class="toc"><li><a href="#p0935-stages">Stages</a></li><li><a href="#p0935-mobile">Phones &amp; tablets</a></li><li><a href="#p0935-fixes">Changes &amp; fixes</a></li></ul></nav>
+<h3 id="p0935-stages">Stages</h3>
+<p>The stage changes apply from 9 November. Earlier stages keep the roads they had, so their times, replays and ghosts still match.</p>
+<ul>
+<li><b>Finland&rsquo;s big rolling hills:</b> the lakeland now climbs and drops in long hills about a kilometre apart, roughly twice the height they were, with crest after crest on the straights.</li>
+<li><b>Finland&rsquo;s big jumps go on the straights:</b> the big yumps are no longer in front of corners. Each one has room to land and settle before the next bend: about 30 m before a flat-out kink or fast sweep, 60 m before a medium bend and 90 m before anything sharp.</li>
+<li><b>Wider streets in Italy:</b> the tarmac through the hill towns and on the hill road between them is half as wide again.</li>
+<li><b>Wider lanes in Germany:</b> the tarmac lanes through the vineyards and the village cobbles are half as wide again.</li>
+<li><b>More grip on Italy&rsquo;s gravel:</b> the gravel lane through the olive groves is dry and well packed. It grips better through the turns, steps out later, slides less on the throttle and stops shorter.</li>
+</ul>
+<h3 id="p0935-mobile">Phones &amp; tablets</h3>
+<ul>
+<li><b>Wider view:</b> the race camera has a wider field of view on touch screens, more so with the phone held upright, so you see more of the road ahead.</li>
+<li>If the game can&rsquo;t start on your device, it now says so, with a Reload button, instead of showing a menu that does nothing. The error is sent to us so we can fix it.</li>
+<li>A device that can&rsquo;t run the 3D graphics (for example an iPad in Lockdown Mode) now gets a &ldquo;Graphics unavailable&rdquo; card that explains what to do, with a Try again button, instead of a black screen.</li>
+</ul>
+<h3 id="p0935-fixes">Changes &amp; fixes</h3>
+<ul>
+<li>On a network that blocks our servers, the game now says &ldquo;Can&rsquo;t reach RALLY52&rsquo;s servers&rdquo; instead of waiting on &ldquo;Get ready&hellip;&rdquo; for good.</li>
+<li>The results screen of a past stage shows which stage it was and its date.</li>
+<li>The yearly Rally Pass now shows its price per month.</li>
+</ul>
+</article>
+
+<article class="upd" aria-labelledby="v0933" data-nov>
+<header><h2 id="v0933">Patch 0.9.3.3: new engine sounds</h2><span class="ver">v0.9.3.3</span><time datetime="2026-11-05">2&ndash;5 November 2026</time></header>
+<nav aria-label="Sections of patch 0.9.3.3"><ul class="toc"><li><a href="#p0933-sound">Sound</a></li><li><a href="#p0933-notes">Pacenotes</a></li><li><a href="#p0933-stages">Stages &amp; scenery</a></li><li><a href="#p0933-fixes">Changes &amp; fixes</a></li><li><a href="#p0933-general">General</a></li></ul></nav>
+<h3 id="p0933-sound">Sound</h3>
+<ul>
+<li><b>New engine sounds:</b> every car has its own exhaust voice, set by its engine layout, size and era. Each firing barks, there is a harder rasp on the throttle and a hollower note off it. The boxers burble, the five warbles and the V6 rasps, and the 1970s cars have a lumpy idle.</li>
+<li><b>Anti-lag:</b> the turbo cars from 1990 on bang and crackle when you lift, and their turbo stays spooled. Older turbos keep their blow-off flutter.</li>
+<li><b>Shift cut:</b> cars with a sequential gearbox (1995 on) cut the ignition for a moment on every upshift.</li>
+<li><b>Softer gravel:</b> no more crackle that grew with speed. The stones are smoother and darker, and you still feel the surface.</li>
+</ul>
+<h3 id="p0933-notes">Pacenotes</h3>
+<ul>
+<li><b>Jump + bend pacenotes</b>: a jump with a bend just after it is one note, the bend&rsquo;s arrow with the jump in the corner, called before the jump. Before, the jump took a note of its own and the bend&rsquo;s came up with the car already in the air. Finland&rsquo;s fast bends after its yumps now get a note too.</li>
+<li>No more &ldquo;dip&rdquo; card for the hollow a jump lands in.</li>
+<li>Pacenote cards are about 22% bigger and stay clear of the road. When space is short, the notes furthest ahead wait, never the next bend.</li>
+</ul>
+<h3 id="p0933-stages">Stages &amp; scenery</h3>
+<ul>
+<li><b>No big hairpin cuts in Chile and Portugal</b> (from 5 November): the inside of every slow corner is planted with pines and eucalyptus, or granite boulders and gorse on the ridges. You can still clip the apex.</li>
+<li>Log stacks, parked cars, tractors, the Chile log truck and the Swiss cows sit on the ground instead of floating or digging in, with more detailed models. Bushes are leafier.</li>
+</ul>
+<h3 id="p0933-fixes">Changes &amp; fixes</h3>
+<ul>
+<li><b>Past stages at a glance:</b> pick any day for its time of day and weather, surface and length, your best time and rank, and a Board button for that day&rsquo;s leaderboard.</li>
+<li><b>Same stage on every graphics setting:</b> on low scenery detail some tyre walls, log piles, buildings, fences and parked cars were missing and trees stood in different places, so you could hit things other players drove through, or the other way round. Every setting now has the same solid scenery.</li>
+<li>Small hops off the camber no longer cost 10% of your speed on landing. Real jumps are unchanged.</li>
+<li>Fixed the Goof (Rally Pass) being refused at the start, or swapped for the Fester.</li>
+<li>In replays, every car shows its own livery, including two players in the same model.</li>
+<li>&ldquo;A new version is ready&rdquo; now only shows on the title screen, and copies of the game left open from before an update are asked to reload.</li>
+</ul>
+<h3 id="p0933-general">General</h3>
+<ul>
+<li>Improved cheat &amp; invalid run detection, including guest runs claimed after signing up.</li>
+<li>Linked accounts share the 12 ranked attempts per stage.</li>
+</ul>
+</article>
+
+<article class="upd" aria-labelledby="v093" data-nov>
+<header><h2 id="v093">Update 0.9.3: five new countries, teams and custom skins</h2><span class="ver">v0.9.3</span><time datetime="2026-11-01">From 1 November 2026</time></header>
+<nav aria-label="Sections of update 0.9.3"><ul class="toc"><li><a href="#p093-stages">New countries</a></li><li><a href="#p093-car">New car</a></li><li><a href="#p093-teams">Teams</a></li><li><a href="#p093-skins">Customise</a></li><li><a href="#p093-cal">Calendar</a></li><li><a href="#p093-driving">Driving</a></li><li><a href="#p093-game">Game &amp; menus</a></li><li><a href="#p093-scenery">Scenery fixes</a></li><li><a href="#p093-fixes">Fixes</a></li></ul></nav>
+<h3 id="p093-stages">Five new countries</h3>
+<ul>
+<li><b>Portugal (1 November):</b> sandy gravel through the Minho hills, with ruts that deepen through the stage, solid granite ravines and the Fafe jump at the finish.</li>
+<li><b>Chile (3 November):</b> narrow, dusty gravel through the pine and eucalyptus plantations, ridge-top roads and blind hairpins, the Andes on the horizon.</li>
+<li><b>Finland (4 November):</b> the fastest stages in the game. Wide, hard-packed gravel, crest after crest and big yumps before fast corners.</li>
+<li><b>Italy (6 November):</b> narrow tarmac streets through the hill towns above Sanremo, houses wall to wall, closed junctions packed with fans, olive terraces between the towns.</li>
+<li><b>Germany (7 November):</b> the Panzerplatte. Slick concrete slabs lined with solid cubes, tarmac lanes and a cobbled street through the barracks, wrecked tanks out in the grass.</li>
+<li>See every country on the <a href="/stages">stages page</a>.</li>
+</ul>
+<h3 id="p093-car">New car: Volksvegan Goof</h3>
+<ul>
+<li>The 1986 Volksvegan Goof joins the Rally Pass line-up: a Group A hot hatch with a 1.8-litre four-cylinder. It&rsquo;s first in the Rally Pass row of the garage, with a NEW tag.</li>
+<li><b>Update sale:</b> 25% off your first month of Rally Pass, until 8 November.</li>
+</ul>
+<h3 id="p093-teams">Teams</h3>
+<ul>
+<li><b>Team standings:</b> the leaderboard has a third tab, Teams. Each team scores its drivers&rsquo; season points added together. Rows are tinted in the team&rsquo;s colour.</li>
+<li><b>Team chat</b> in Your team: one message a minute per driver, with the same word filter as profiles.</li>
+<li>Your team now lists every team too.</li>
+</ul>
+<h3 id="p093-skins">Customise</h3>
+<ul>
+<li><b>Download your skin as a PNG</b> from Customise &rarr; More. One pixel is one paint cell, so you can edit it in any paint app.</li>
+<li><b>Upload a skin (Rally Pass):</b> bring a PNG back in. Up to 1 MB and 64 colours; glass and locked parts stay as they are.</li>
+<li><b>Paint the whole car</b> in one tap, trim included.</li>
+</ul>
+<h3 id="p093-cal">Calendar</h3>
+<ul>
+<li>Twelve countries from 1 November. The first week brings Portugal, Japan, Chile, Finland, USA, Italy and Germany; for the rest of November the new countries come up more often. From 1 December every twelve days hold each country once.</li>
+<li><b>Stage ranks:</b> each day you drove shows your final rank (P4), and the day&rsquo;s card under the calendar shows the stage, your rank, your time and Drive.</li>
+<li>Country flags in the calendar, the legend and the stage info. The red outline follows the day you pick; today keeps a yellow date.</li>
+<li>Every stage up to 31 October is unchanged, so past times and replays still count.</li>
+</ul>
+<h3 id="p093-driving">Driving</h3>
+<ul>
+<li><b>Drive through leaves:</b> on trees whose leaves hang down to the road, only the trunk is solid. The leaves drag at the car, shake it and rustle.</li>
+<li>Trunks and thin posts are solid at any speed, even on slower phones.</li>
+<li>Germany: a drumming rumble and a shiver through the camera on the cobbles, and slightly slicker concrete.</li>
+<li>These apply from the 1 November stage on, so earlier leaderboards keep their physics.</li>
+</ul>
+<h3 id="p093-game">Game &amp; menus</h3>
+<ul>
+<li><b>Ghosts stay:</b> a ghost you picked on the leaderboard stays (STILL CHASING) until you beat its time.</li>
+<li>More variety in the weather: clear, sunny days are rarer, with more sunsets and nights.</li>
+<li>Pacenotes run in a row on landscape phones so they don&rsquo;t cover the road, wait for GO!, and are clean icons with thicker lines.</li>
+<li>Yellow buttons stay yellow when you hover them.</li>
+<li>A game left open past midnight offers to reload for the new stage, never mid-run.</li>
+</ul>
+<h3 id="p093-scenery">Scenery fixes</h3>
+<ul>
+<li>Wales: fewer mud patches and timber signs, and a new, centred dragon on the flag.</li>
+<li>Poland: doors, windows and road signs no longer blink against the walls.</li>
+<li>Monte Carlo: the snow on the walls no longer floats above them.</li>
+<li>The countries&rsquo; flags on the fans&rsquo; poles show properly (they were drawn off the edge of their texture).</li>
+</ul>
+<h3 id="p093-fixes">Fixes</h3>
+<ul>
+<li>Phones that came back with black or missing textures after the graphics reset now reload at the next menu or run start, never mid-run.</li>
+<li>The username check no longer gets stuck on &ldquo;Checking&hellip;&rdquo;.</li>
+<li>The name filter catches more offensive spellings.</li>
+<li>Halloween (31 October): the Mystery stage became Dracula&rsquo;s Pass, a haunted mountain road in Transylvania at midnight.</li>
+</ul>
+</article>
+
+<article class="upd" aria-labelledby="v092">
+<header><h2 id="v092">Update 0.9.2</h2><span class="ver">v0.9.2</span><time datetime="2026-10-24">23&ndash;24 October 2026</time></header>
+<nav aria-label="Sections of update 0.9.2"><ul class="toc"><li><a href="#p092-halloween">Halloween</a></li><li><a href="#p092-stages">Stages &amp; scenery</a></li><li><a href="#p092-driving">Driving</a></li><li><a href="#p092-pacenotes">Pacenotes</a></li><li><a href="#p092-accounts">Accounts &amp; sign-up</a></li><li><a href="#p092-fair">Fair play</a></li></ul></nav>
+<h3 id="p092-halloween">Halloween</h3>
+<ul>
+<li>&#127875; <b>31 October: Haunted Hollow.</b> The Mystery stage, at midnight, through a black forest past haunted mansions.</li>
+<li>Drive it on the day to earn the <b>Halloween 2026 badge</b> on your profile. It&rsquo;s yours to keep.</li>
+<li>Halloween sale: 25% off your first month of Rally Pass, until 1 November.</li>
+<li>Tomorrow&rsquo;s stage, and your streak, now show on the results screen.</li>
+</ul>
+<h3 id="p092-stages">Stages &amp; scenery</h3>
+<ul>
+<li><b>New stage design from 24 October:</b> shorter, tighter stages with more corners and more variety: hairpins, chicanes, fast sweepers and bends that tighten or open. Every country plays differently.</li>
+<li>Past stages are unchanged, so old times and replays still count.</li>
+<li>New buildings everywhere: proper houses, farms, chalets, barns, a church and a Swedish sauna with real walls, windows and roofs instead of plain boxes.</li>
+<li>Poland: new industrial halls and apartment blocks, no more doubled speed signs, and no more flickering barriers.</li>
+<li>Rock and cliff faces (Switzerland, Monte Carlo and more) are now one solid, layered surface.</li>
+<li>No more hay bales or tyre walls stacked behind guard rails.</li>
+<li>Trees close to the road now stand on proper trunks.</li>
+</ul>
+<h3 id="p092-driving">Driving</h3>
+<ul>
+<li><b>Livelier car:</b> the body leans out of corners and the lean swaps quickly when you flick left-right, so you can feel the weight move. This changes how the car looks only: handling and times are unchanged.</li>
+<li>More sense of speed: the camera sways, the view widens and the chase camera closes in as you go faster, and roadside posts rush past.</li>
+<li>Barriers and walls are solid exactly where you see them, including Poland&rsquo;s red-and-white barriers.</li>
+<li>Guard rails now stop you from behind too: no more being teleported back onto the road.</li>
+</ul>
+<h3 id="p092-pacenotes">Pacenotes</h3>
+<ul>
+<li><b>New: visual pacenotes</b> at the top of the screen, inspired by rally co-driver notes: every bend from 6 (fast) to 1 (very slow), plus hairpins, square and acute corners, crests, dips, jumps and the finish.</li>
+<li>Coloured symbols show tightens, opens, &ldquo;into&rdquo;, don&rsquo;t cut, caution and over crest, so you can read them out of the corner of your eye.</li>
+<li>Each note appears as you reach the corner before it. When corners come thick and fast, the newest call is on top and the earlier ones sit below it, smaller.</li>
+<li>Turn them off in Settings &rarr; Pacenotes.</li>
+</ul>
+<h3 id="p092-accounts">Accounts &amp; sign-up</h3>
+<ul>
+<li>A clearer sign-up screen when you try to customise your car as a guest. It shows what a free account gets you, with Google or a one-tap email link.</li>
+<li>After signing up you&rsquo;re taken straight back to Customise.</li>
+<li>Email sign-in: a &ldquo;Did you mean gmail.com?&rdquo; check for common typos, a button to open your inbox, and a resend button with a countdown.</li>
+</ul>
+<h3 id="p092-fair">Fair play</h3>
+<ul>
+<li>Guests can no longer open window after window on one device for unlimited practice. After a few guest sessions on a device in a day you&rsquo;re asked to sign up free, which gives you your own daily attempts. Groups playing together at the same time aren&rsquo;t affected.</li>
+<li>Guest runs carried over when you sign up count on the leaderboard only if that device had a single guest session that day.</li>
+<li>Better detection of one player taking several leaderboard places with linked accounts, and of cars faster than the game allows. Times are held for a person to review, never removed automatically.</li>
+</ul>
+</article>
+<article class="upd" aria-labelledby="v0911">
+<header><h2 id="v0911">Patch 0.9.1.1</h2><span class="ver">v0.9.1.1</span><time datetime="2026-10-19">18&ndash;19 October 2026</time></header>
+<h3 id="p0911-changes">Changes &amp; fixes</h3>
+<ul>
+<li>Fixed guard rails and walls appearing on the opposite side of the road for roughly 75% of players (anyone who started the stage straight after opening the game, on 14 and 19 October).</li>
+<li>Purple sectors are now given for the fastest time anyone on the day&rsquo;s leaderboard has set in that sector, not a sector that matches your last one.</li>
+<li>Increased visual body roll slightly: the car now leans out of corners.</li>
+<li>Wall hits are more consistent: brushing a wall costs a little, a head-on hit costs the most, and bouncing along walls is never faster than braking.</li>
+<li>Lag spikes no longer cost you time.</li>
+<li>Fixed small hops at the edge of the road.</li>
+<li>Starting a run on a slow connection no longer uses an extra attempt.</li>
+<li>Fixed a Rally Pass ending early after a failed payment attempt.</li>
+<li>Guest runs now count on the leaderboard once you sign up.</li>
+<li>Runs held for review now show the reason.</li>
+<li>Share your personal best from the results screen, with sector squares.</li>
+<li>Continue with Google after a run as a guest.</li>
+<li>Rally Pass prices in your own currency in Poland, Sweden, Norway, Czechia, Hungary, Romania and Switzerland.</li>
+<li>Optional streak reminder emails.</li>
+<li>New home page with a gameplay clip.</li>
+</ul>
+<h3 id="p0911-general">General</h3>
+<ul>
+<li>Improved cheat &amp; invalid run detection.</li>
+<li>Improved performance on slower devices, and graphics quality is no longer lowered on screens capped at 30 fps.</li>
+<li>Faster stage loading.</li>
+<li>Improved menu responsiveness.</li>
+<li>A/B testing some menu layouts.</li>
+<li>Some backend and storage optimisations.</li>
+</ul>
+</article>
+
+<nav aria-label="Sections of update 0.9.1"><ul class="toc"><li><a href="#new">New content &amp; events</a></li><li><a href="#gameplay">Gameplay</a></li><li><a href="#fixes">Major fixes</a></li><li><a href="#site">Website &amp; account</a></li><li><a href="#tech">Technical</a></li></ul></nav>
+
+<article class="upd" aria-labelledby="v091">
+<header><h2 id="v091">Update 0.9.1: Hard Knocks</h2><span class="ver">v0.9.1</span><time datetime="2026-10-17">16&ndash;17 October 2026</time></header>
+<p>The scenery fights back, walls cost you time, jumps behave, and something has appeared in the calendar for 31 October.</p>
+
+<h3 id="new">New content &amp; events</h3>
+<ul>
+<li><b>Something&rsquo;s coming on 31 October.</b> A mystery stage has appeared in the calendar: look for the purple box with the yellow question mark. We&rsquo;re not saying any more yet, except that drivers who take it on that day get a special badge on their profile.</li>
+<li><b>Mystery stages in the calendar.</b> A new &ldquo;Mystery stage&rdquo; entry in the calendar key, so you know what the question mark means.</li>
+<li><b>Real signs.</b> Fan messages, fan-club banners, sponsor boards and road signs are redrawn, sharp and readable, and no longer flicker.</li>
+<li><b>Mud in Wales.</b> Mud now lies on the road edges and forestry tracks of Welsh stages.</li>
+</ul>
+
+<h3 id="gameplay">Gameplay improvements</h3>
+<ul>
+<li><b>Consistent jumps.</b> The same crest at the same speed now gives the same jump on every device and at any frame rate.</li>
+<li><b>Walls cost time.</b> Riding along walls or bouncing off them is now slower than braking and taking the bend. Knocks cost a little more.</li>
+<li><b>Solid scenery.</b> Trees, lamp posts, rocks, huts and parked cars near the road are now solid.</li>
+<li><b>Spectators react.</b> Hit a spectator and they fall over. You can switch this off in Settings &gt; Video &gt; Spectator hits.</li>
+<li><b>More sense of speed.</b> Faint air streaks rush past at speed (off with reduced motion), and the camera eases back under hard acceleration.</li>
+<li><b>Clearer chase camera.</b> Scenery between the camera and your car fades out instead of the camera jumping in close.</li>
+</ul>
+
+<h3 id="fixes">Major fixes</h3>
+<ul>
+<li>Attempts are counted reliably. The counter no longer repeats the same number, and every run uses an attempt.</li>
+<li>Restarting during the resume countdown no longer starts the run paused or gives a wrong time.</li>
+<li>Controls no longer get stuck when you switch to another window or app, or lift your last finger.</li>
+<li>If the graphics stop working mid-run, the run now pauses and tells you.</li>
+<li>Guest prompts no longer suggest that guest times go on the leaderboard.</li>
+<li>Steadier sign-in and time saving at busy times, after the outage on 15 October.</li>
+</ul>
+
+<h3 id="site">Website &amp; account changes</h3>
+<ul>
+<li>A Rally Pass bought as a guest now moves to your account when you sign up or sign in.</li>
+<li>You are told when one of your runs is held for review, and why its time isn&rsquo;t showing yet.</li>
+<li>Clearer messages if your account can&rsquo;t start runs.</li>
+<li>Follow RALLY52 on TikTok, Instagram, Facebook and Discord: links on the website, the title screen and the menu.</li>
+<li>Tidier title screen: even spacing between the menu, links and social icons, and nothing cut off on short screens. Version 0.9.1 shown on the title screen.</li>
+<li>Fair play, terms and privacy pages updated.</li>
+<li>This changelog page.</li>
+</ul>
+
+<h3 id="tech">Technical improvements</h3>
+<ul>
+<li>Faster loading: car models stay cached between visits and leaderboard car pictures load only when needed.</li>
+<li>Less data used in the background, especially in hidden tabs.</li>
+<li>Guest runs no longer save a replay. Other replays are kept for 3 days.</li>
+<li>Improved fair-play checks and better monitoring, so problems are spotted and fixed sooner.</li>
+</ul>
+</article>
+</div></section>
+</main>
+<footer class="site"><div class="foot">
+<div class="social" aria-label="RALLY52 on social media"><a href="https://www.tiktok.com/@rally52game" target="_blank" rel="noopener noreferrer" aria-label="RALLY52 on TikTok (opens in a new tab)" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a><a href="https://www.instagram.com/rally52game/" target="_blank" rel="noopener noreferrer" aria-label="RALLY52 on Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c-2.7 0-3 0-4.1.1-1 0-1.7.2-2.4.5a4.9 4.9 0 0 0-2.8 2.8c-.3.6-.4 1.4-.5 2.4C2.2 9 2.2 9.3 2.2 12s0 3 .1 4.1c0 1 .2 1.7.5 2.4a4.9 4.9 0 0 0 2.8 2.8c.6.3 1.4.4 2.4.5 1.1 0 1.4.1 4.1.1s3 0 4.1-.1c1 0 1.7-.2 2.4-.5a4.9 4.9 0 0 0 2.8-2.8c.3-.6.4-1.4.5-2.4 0-1.1.1-1.4.1-4.1s0-3-.1-4.1c0-1-.2-1.7-.5-2.4a4.9 4.9 0 0 0-2.8-2.8c-.6-.3-1.4-.4-2.4-.5C15 2.2 14.7 2.2 12 2.2zm0 1.8c2.6 0 2.9 0 4 .1.9 0 1.5.2 1.8.3.5.2.8.4 1.2.8.4.4.6.7.8 1.2.1.3.3.8.3 1.8.1 1 .1 1.4.1 4s0 2.9-.1 4c0 .9-.2 1.5-.3 1.8-.2.5-.4.8-.8 1.2-.4.4-.7.6-1.2.8-.3.1-.8.3-1.8.3-1 .1-1.4.1-4 .1s-2.9 0-4-.1c-.9 0-1.5-.2-1.8-.3a3.1 3.1 0 0 1-1.2-.8 3.1 3.1 0 0 1-.8-1.2c-.1-.3-.3-.8-.3-1.8-.1-1-.1-1.4-.1-4s0-2.9.1-4c0-.9.2-1.5.3-1.8.2-.5.4-.8.8-1.2.4-.4.7-.6 1.2-.8.3-.1.8-.3 1.8-.3 1-.1 1.4-.1 4-.1zm0 3.1a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm6.2-8.3a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></svg></a><a href="https://www.facebook.com/rally52game" target="_blank" rel="noopener noreferrer" aria-label="RALLY52 on Facebook (opens in a new tab)" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a><a href="https://discord.gg/fpAm4MFmF" target="_blank" rel="noopener noreferrer" aria-label="RALLY52 on Discord (opens in a new tab)" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.7-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a></div>
+<nav aria-label="Footer"><a href="/">Play the game</a><a href="/home">Home</a><a href="/how-to-play">How to play</a><a href="/stages">Stages</a><a href="/cars">Cars</a><a href="/driving-guide">Guide</a><a href="/fair-play">Fair play</a><a href="/support">Support</a><a href="/about">About</a><a href="/changelog">Changelog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@rally52.com">hello@rally52.com</a></nav>
+<p>RALLY52 is run by Rally52, 21 Midsummer Court, Midsummer Boulevard, Milton Keynes MK9 2UB, United Kingdom. All cars and names in the game are fictional parodies and are not endorsed by any car maker.</p>
+</div></footer>
+</body></html>
